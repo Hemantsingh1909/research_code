@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The application is implemented as a Python module with a single entry point file, `application.py`, containing four callable functions: `create`, `read`, `update`, and `delete`. The application uses an in-memory dictionary to store items, ensuring deterministic behavior. Error handling is implemented to reject invalid input and raise `ValueError` exceptions. The application is tested using the provided test cases.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the application",
+      "content": "from item_service import ItemService\n\nitem_service = ItemService()\n\n\ndef create(item_id: str, name: str) -> dict:\n    return item_service.create(item_id, name)\n\n\ndef read(item_id: str) -> dict | None:\n    return item_service.read(item_id)\n\n\ndef update(item_id: str, name: str) -> bool:\n    return item_service.update(item_id, name)\n\n\ndef delete(item_id: str) -> bool:\n    return item_service.delete(item_id)"
+    },
+    {
+      "path": "item_service.py",
+      "purpose": "Provides the business logic for CRUD operations",
+      "content": "from item_store import ItemStore\n\nitem_store = ItemStore()\n\n\nclass ItemService:\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_store.exists(item_id):\n            raise ValueError('Item ID already exists')\n        item_store.add(item_id, name)\n        return {'item_id': item_id, 'name': name}\n\n    def read(self, item_id: str) -> dict | None:\n        if not item_id:\n            raise ValueError('Item ID cannot be empty')\n        return item_store.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if not item_store.exists(item_id):\n            return False\n        item_store.update(item_id, name)\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if not item_id:\n            raise ValueError('Item ID cannot be empty')\n        return item_store.delete(item_id)"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Manages the in-memory storage of items",
+      "content": "class ItemStore:\n    def __init__(self):\n        self.items = {}\n\n    def add(self, item_id: str, name: str) -> None:\n        self.items[item_id] = name\n\n    def get(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> None:\n        self.items[item_id] = name\n\n    def delete(self, item_id: str) -> bool:\n        if item_id in self.items:\n            del self.items[item_id]\n            return True\n        return False\n\n    def exists(self, item_id: str) -> bool:\n        return item_id in self.items"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

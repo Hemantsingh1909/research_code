@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: reliability-aware-research
+Version: 0.2.0
+Summary: Reliability-aware multi-agent framework for autonomous software engineering
+Requires-Python: >=3.11
+Requires-Dist: pydantic<3,>=2.6
+Requires-Dist: networkx<4,>=3.2
+Requires-Dist: python-dotenv<2,>=1.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+Requires-Dist: bandit>=1.7; extra == "dev"

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-P5-009",
+  "title": "REST API with Validation",
+  "description": "Build a small REST-style API service with validated item creation, lookup and deterministic error responses.",
+  "language": "Python",
+  "complexity": "advanced",
+  "public_interface": [
+    {"name": "post_item", "kind": "function", "signature": "post_item(payload: dict) -> dict", "description": "Create a validated item."},
+    {"name": "get_item", "kind": "function", "signature": "get_item(item_id: str) -> dict", "description": "Retrieve an item."},
+    {"name": "delete_item", "kind": "function", "signature": "delete_item(item_id: str) -> dict", "description": "Delete an item."}
+  ],
+  "functional_requirements": [
+    {"requirement_id": "REQ-1", "description": "Create validated items.", "acceptance_criteria": ["Name is required and non-empty.", "A valid item receives a status 201 response."]},
+    {"requirement_id": "REQ-2", "description": "Retrieve items.", "acceptance_criteria": ["An existing item returns status 200.", "An unknown item returns status 404."]},
+    {"requirement_id": "REQ-3", "description": "Delete items.", "acceptance_criteria": ["Deleting an existing item returns status 204.", "Deleting an unknown item returns status 404."]}
+  ],
+  "non_functional_requirements": [
+    {"requirement_id": "NFR-1", "description": "Return deterministic JSON errors.", "acceptance_criteria": ["Validation errors use code INVALID_INPUT.", "Error responses contain no stack traces."]}
+  ],
+  "edge_cases": [{"name": "Missing name", "description": "A missing name must produce a validation error.", "test_id": "TEST-4"}],
+  "error_handling": [{"condition": "Invalid payload", "expected_error": "INVALID_INPUT", "message": "Validation errors use a stable machine-readable code."}],
+  "acceptance_tests": [
+    {"test_id": "TEST-1", "requirement_ids": ["REQ-1"], "description": "Create valid item.", "operation": "post_item", "input": {"payload": {"name": "Widget"}}, "expected_output": {"status": 201, "body": {"name": "Widget"}}},
+    {"test_id": "TEST-2", "requirement_ids": ["REQ-2"], "description": "Retrieve unknown item.", "operation": "get_item", "input": {"item_id": "missing"}, "expected_output": {"status": 404, "body": {"code": "NOT_FOUND"}}},
+    {"test_id": "TEST-3", "requirement_ids": ["REQ-3"], "description": "Delete existing item.", "operation": "post_then_delete", "operation_sequence": [{"callable_name": "post_item", "input": {"payload": {"name": "Widget"}}}, {"callable_name": "delete_item", "input": {"item_id": "1"}}], "expected_output": {"status": 204}},
+    {"test_id": "TEST-4", "requirement_ids": ["NFR-1"], "description": "Reject missing name.", "operation": "post_item", "input": {"payload": {}}, "expected_output": {"status": 400, "body": {"code": "INVALID_INPUT"}}}
+  ],
+  "requirement_test_mapping": {"REQ-1": ["TEST-1"], "REQ-2": ["TEST-2"], "REQ-3": ["TEST-3"], "NFR-1": ["TEST-4"]},
+  "oracle_provenance": {"source": "Hand-authored independent Phase 5 benchmark specification", "independent_of_generation": true, "generated_by_model": false},
+  "adapter": {"adapter_type": "python_callable", "entry_point": "application.py", "operation_map": {"post_item": "post_item", "get_item": "get_item"}}
+}

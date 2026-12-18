@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided specification outlines a basic CRUD application for named items with unique string identifiers. The application must support creating, reading, updating, and deleting items. The implementation ensures that each item has a unique ID and that the application handles invalid input gracefully. The entry-point file is `application.py`, and it contains the required module-level callable functions: `create`, `read`, `update`, and `delete`. Each function is designed to meet the specified functional and non-functional requirements, including handling edge cases and ensuring the application's determinism and reliability.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file for the CRUD application.",
+      "content": "```python\n# application.py\n\nitems = {}\n\n\ndef create(item_id: str, name: str) -> dict:\n    if not item_id or not name:\n        raise ValueError('Empty item ID or name')\n    if item_id in items:\n        raise ValueError('Duplicate ID')\n    items[item_id] = {'id': item_id, 'name': name}\n    return items[item_id]\n\n\ndef read(item_id: str) -> dict | None:\n    return items.get(item_id)\n\n\ndef update(item_id: str, name: str) -> bool:\n    if not item_id or not name:\n        raise ValueError('Empty item ID or name')\n    if item_id not in items:\n        return False\n    items[item_id]['name'] = name\n    return True\n\n\ndef delete(item_id: str) -> bool:\n    if item_id not in items:\n        return False\n    del items[item_id]\n    return True\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

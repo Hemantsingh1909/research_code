@@ -1,0 +1,20 @@
+{
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B2",
+  "run_number": 101,
+  "experiment_id": "P5_5_TASK-P5-002_B2_RUN_101",
+  "model": "qwen2.5-coder:7b",
+  "generation_status": "failed",
+  "generation_error": "Cannot reach Ollama at http://localhost:11434. Start Ollama and check the model. Details: HTTP Error 500: Internal Server Error",
+  "generation_latency_seconds": [],
+  "total_execution_time_seconds": 19.363369582992163,
+  "interface_compliance": null,
+  "entry_point_exists": null,
+  "required_callable_compliance": [],
+  "verification": null,
+  "repair_attempts": [],
+  "repair_feedback": [],
+  "generation_attempt_records": [],
+  "decision": null,
+  "task_dir": "experiments/diagnostics/phase5_5/TASK-P5-002/B2/run-101/TASK-P5-002"
+}

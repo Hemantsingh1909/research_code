@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided benchmark task requires the implementation of a basic CRUD (Create, Read, Update, Delete) application for named items. Each item has a unique string identifier and a non-empty name. The application must handle various requirements and edge cases, including creating unique items, reading existing items, updating items, deleting items, and handling invalid input. The implementation is to be done in a single Python file named `application.py`.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Contains the implementation of the CRUD application.",
+      "content": "```python\nclass CRUDApplication:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id in self.items:\n            raise ValueError('Duplicate item ID')\n        self.items[item_id] = {'item_id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id in self.items:\n            del self.items[item_id]\n            return True\n        return False\n\n# Entry point for the application\napp = CRUDApplication()\n\n# Example usage\nif __name__ == '__main__':\n    print(app.create('A1', 'Alpha'))\n    print(app.read('A1'))\n    print(app.update('A1', 'Beta'))\n    print(app.read('A1'))\n    print(app.delete('A1'))\n    print(app.read('A1'))\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

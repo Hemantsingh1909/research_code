@@ -1,0 +1,365 @@
+{
+  "total_runs": 45,
+  "baseline_task": {
+    "B1/TASK-P5-001": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 25.946766666666665,
+      "median_generation_latency": 24.2549,
+      "mean_total_execution_time": 27.393810444332,
+      "median_total_execution_time": 25.672801167005673
+    },
+    "B1/TASK-P5-002": {
+      "runs": 3,
+      "generation_success_rate": 0.6666666666666666,
+      "generation_failure_rate": 0.33333333333333337,
+      "interface_compliance_rate": 0.5,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.3333333333333333,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "interface_compliance_ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ],
+      "mean_generation_latency": 72.34030000000001,
+      "median_generation_latency": 72.34030000000001,
+      "mean_total_execution_time": 55.82325851399704,
+      "median_total_execution_time": 69.58297045899963
+    },
+    "B1/TASK-P5-003": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.3333333333333333,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 50.267700000000005,
+      "median_generation_latency": 51.6274,
+      "mean_total_execution_time": 51.71067983366569,
+      "median_total_execution_time": 53.2120326669974
+    },
+    "B2/TASK-P5-001": {
+      "runs": 3,
+      "generation_success_rate": 0.3333333333333333,
+      "generation_failure_rate": 0.6666666666666667,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.6666666666666666,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": 0.0,
+      "mean_repair_attempts": 2,
+      "median_repair_attempts": 2,
+      "generation_success_ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "interface_compliance_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "mean_generation_latency": 49.0717,
+      "median_generation_latency": 48.951049999999995,
+      "mean_total_execution_time": 502.90799144433794,
+      "median_total_execution_time": 632.8166820410115
+    },
+    "B2/TASK-P5-002": {
+      "runs": 3,
+      "generation_success_rate": 0.6666666666666666,
+      "generation_failure_rate": 0.33333333333333337,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.5,
+      "generation_infrastructure_failure_rate": 0.3333333333333333,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": 0.3333333333333333,
+      "mean_repair_attempts": 2,
+      "median_repair_attempts": 3,
+      "generation_success_ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "interface_compliance_ci95": [
+        0.34237195288961925,
+        1.0
+      ],
+      "mean_generation_latency": 55.4266,
+      "median_generation_latency": 53.842150000000004,
+      "mean_total_execution_time": 118.64554248632824,
+      "median_total_execution_time": 163.47813691699412
+    },
+    "B2/TASK-P5-003": {
+      "runs": 3,
+      "generation_success_rate": 0.6666666666666666,
+      "generation_failure_rate": 0.33333333333333337,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.3333333333333333,
+      "generation_infrastructure_failure_rate": 0.3333333333333333,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": 0.3333333333333333,
+      "mean_repair_attempts": 2,
+      "median_repair_attempts": 2,
+      "generation_success_ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "interface_compliance_ci95": [
+        0.34237195288961925,
+        1.0
+      ],
+      "mean_generation_latency": 49.19916666666667,
+      "median_generation_latency": 50.29025,
+      "mean_total_execution_time": 301.54554741667135,
+      "median_total_execution_time": 165.4348691250052
+    },
+    "B3/TASK-P5-001": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 50.879555555555555,
+      "median_generation_latency": 48.9207,
+      "mean_total_execution_time": 154.86389737566546,
+      "median_total_execution_time": 142.76676358400437
+    },
+    "B3/TASK-P5-002": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 0.3333333333333333,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "mean_generation_latency": 53.468022222222224,
+      "median_generation_latency": 43.294,
+      "mean_total_execution_time": 161.07651502766143,
+      "median_total_execution_time": 164.39662212500116
+    },
+    "B3/TASK-P5-003": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 59.78626666666667,
+      "median_generation_latency": 54.3559,
+      "mean_total_execution_time": 181.19132861100175,
+      "median_total_execution_time": 176.78825495799538
+    },
+    "B4/TASK-P5-001": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.3333333333333333,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 48.17625555555556,
+      "median_generation_latency": 43.0406,
+      "mean_total_execution_time": 146.4721275693349,
+      "median_total_execution_time": 152.2174353330047
+    },
+    "B4/TASK-P5-002": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 0.3333333333333333,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "mean_generation_latency": 50.76738888888889,
+      "median_generation_latency": 37.4793,
+      "mean_total_execution_time": 153.56825412466424,
+      "median_total_execution_time": 153.0407327080029
+    },
+    "B4/TASK-P5-003": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 0.6666666666666666,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "mean_generation_latency": 60.87328888888889,
+      "median_generation_latency": 58.5565,
+      "mean_total_execution_time": 183.795312791665,
+      "median_total_execution_time": 186.86768933400162
+    },
+    "B5/TASK-P5-001": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 1.0,
+      "functional_pass_rate": 0.3333333333333333,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "mean_generation_latency": 52.14706666666667,
+      "median_generation_latency": 49.6569,
+      "mean_total_execution_time": 158.4322317220067,
+      "median_total_execution_time": 162.7217521660059
+    },
+    "B5/TASK-P5-002": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 0.3333333333333333,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "mean_generation_latency": 53.637655555555554,
+      "median_generation_latency": 46.0924,
+      "mean_total_execution_time": 162.07946644432863,
+      "median_total_execution_time": 159.49691954099399
+    },
+    "B5/TASK-P5-003": {
+      "runs": 3,
+      "generation_success_rate": 1.0,
+      "generation_failure_rate": 0.0,
+      "interface_compliance_rate": 0.6666666666666666,
+      "functional_pass_rate": 0.0,
+      "generation_infrastructure_failure_rate": 0.0,
+      "verification_infrastructure_failure_rate": 0.0,
+      "repair_success_rate": null,
+      "mean_repair_attempts": null,
+      "median_repair_attempts": null,
+      "generation_success_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "interface_compliance_ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "mean_generation_latency": 66.58076666666666,
+      "median_generation_latency": 51.6464,
+      "mean_total_execution_time": 201.56533881933623,
+      "median_total_execution_time": 181.25753762500244
+    }
+  }
+}

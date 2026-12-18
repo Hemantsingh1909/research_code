@@ -1,0 +1,447 @@
+{
+  "experiment_id": "TASK-P5-002-B5-RUN-5",
+  "run_id": "RUN-5",
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B5",
+  "generated_source_hashes": {
+    "application.py": "fa2991b1a40ff2ace7af7da048fa87b93dc19b9e6950906eb76af1a3d3c7f536",
+    "student_record_manager.py": "58a8dd528ed0866681004f0ac37b2583082c58c0a502d688a1c81d1ee5ddfa77",
+    "student_record_storage.py": "06389106308d5011bf71e933b3f4dc5e4c032eb05333551e5cddcbabb2a814ae"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "2105982d0369c5c4c826a7784678ee2ea2931fa500f900391ee4caa959fc1d25",
+  "verification_timestamp": "2026-12-18T03:57:27.946637+00:00",
+  "verification_duration_seconds": 0.005520834005437791,
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "student_id": "S1",
+        "name": "Ada"
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": false,
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "internal_count": 1
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "failed",
+  "interface_compliance": {
+    "status": "FAIL",
+    "entry_point": "application.py",
+    "entry_point_exists": true,
+    "required_files_exist": true,
+    "required_callables": [
+      {
+        "name": "add_reopen_search",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "student_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "student_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "add_student",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "student_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable add_student is missing or has an incorrect signature"
+      },
+      {
+        "name": "delete_student",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "student_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable delete_student is missing or has an incorrect signature"
+      },
+      {
+        "name": "delete_unknown",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "student_id"
+        ],
+        "actual_parameters": [
+          "student_id"
+        ],
+        "error": null
+      },
+      {
+        "name": "list_students",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [],
+        "actual_parameters": [],
+        "error": "Required callable list_students is missing or has an incorrect signature"
+      },
+      {
+        "name": "mutate_list",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "student_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "student_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "open_corrupt",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "content"
+        ],
+        "actual_parameters": [
+          "content"
+        ],
+        "error": null
+      },
+      {
+        "name": "search_student",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "student_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable search_student is missing or has an incorrect signature"
+      }
+    ],
+    "input_contract_status": "FAIL",
+    "output_contract_status": "PASS",
+    "errors": []
+  },
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated"
+      ],
+      "returncode": 1,
+      "findings": [
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 83,
+            "row": 1
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/application.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from student_record_manager import StudentRecordManager, StudentRecordManagerError\n\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 3
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 68,
+            "row": 2
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_manager.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from student_record import StudentRecord, StudentRecordManagerError\nfrom student_record_storage import StudentRecordStorage\n\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 4
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "F811",
+          "end_location": {
+            "column": 32,
+            "row": 30
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_manager.py",
+          "fix": null,
+          "location": {
+            "column": 7,
+            "row": 30
+          },
+          "message": "Redefinition of unused `StudentRecordManagerError` from line 2: `StudentRecordManagerError` redefined here",
+          "name": "redefined-while-unused",
+          "noqa_row": 30,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+        },
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 68,
+            "row": 2
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "import json\n\nfrom student_record import StudentRecord, StudentRecordManagerError\n\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 4
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "F401",
+          "end_location": {
+            "column": 68,
+            "row": 2
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from student_record import StudentRecord",
+                "end_location": {
+                  "column": 68,
+                  "row": 2
+                },
+                "location": {
+                  "column": 1,
+                  "row": 2
+                }
+              }
+            ],
+            "message": "Remove unused import: `student_record.StudentRecordManagerError`"
+          },
+          "location": {
+            "column": 43,
+            "row": 2
+          },
+          "message": "`student_record.StudentRecordManagerError` imported but unused",
+          "name": "unused-import",
+          "noqa_row": 2,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unused-import"
+        },
+        {
+          "cell": null,
+          "code": "F811",
+          "end_location": {
+            "column": 20,
+            "row": 34
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py",
+          "fix": null,
+          "location": {
+            "column": 7,
+            "row": 34
+          },
+          "message": "Redefinition of unused `StudentRecord` from line 2: `StudentRecord` redefined here",
+          "name": "redefined-while-unused",
+          "noqa_row": 34,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+        }
+      ],
+      "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 83,\n      \"row\": 1\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from student_record_manager import StudentRecordManager, StudentRecordManagerError\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 68,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_manager.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from student_record import StudentRecord, StudentRecordManagerError\\nfrom student_record_storage import StudentRecordStorage\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F811\",\n    \"end_location\": {\n      \"column\": 32,\n      \"row\": 30\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_manager.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 7,\n      \"row\": 30\n    },\n    \"message\": \"Redefinition of unused `StudentRecordManagerError` from line 2: `StudentRecordManagerError` redefined here\",\n    \"name\": \"redefined-while-unused\",\n    \"noqa_row\": 30,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/redefined-while-unused\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 68,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"import json\\n\\nfrom student_record import StudentRecord, StudentRecordManagerError\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 68,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from student_record import StudentRecord\",\n          \"end_location\": {\n            \"column\": 68,\n            \"row\": 2\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 2\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `student_record.StudentRecordManagerError`\"\n    },\n    \"location\": {\n      \"column\": 43,\n      \"row\": 2\n    },\n    \"message\": \"`student_record.StudentRecordManagerError` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F811\",\n    \"end_location\": {\n      \"column\": 20,\n      \"row\": 34\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated/student_record_storage.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 7,\n      \"row\": 34\n    },\n    \"message\": \"Redefinition of unused `StudentRecord` from line 2: `StudentRecord` redefined here\",\n    \"name\": \"redefined-while-unused\",\n    \"noqa_row\": 34,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/redefined-while-unused\"\n  }\n]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T03:57:28Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-002/B5/run-5/TASK-P5-002/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Mutation testing requires an explicit adapter"
+  },
+  "raw_output": {}
+}

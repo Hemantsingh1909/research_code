@@ -1,0 +1,32 @@
+{
+  "task_id": "TASK-P5-003",
+  "decision": "repair",
+  "acceptance_score": 0.425,
+  "mandatory_gates_passed": false,
+  "reasons": [
+    "4 functional tests failed.",
+    "Ruff reported code-quality issues.",
+    "No contextual agent reliability estimates were supplied."
+  ],
+  "failed_gates": [
+    "functional_tests",
+    "ruff",
+    "agent_reliability_missing"
+  ],
+  "evidence_summary": {
+    "functional_score": 0.0,
+    "mutation_score": 1.0,
+    "static_analysis_score": 0.5,
+    "traceability_score": 1.0,
+    "agent_reliability_score": 0.0,
+    "weights": {
+      "functional": 0.3,
+      "mutation": 0.2,
+      "static_analysis": 0.15,
+      "traceability": 0.15,
+      "agent_reliability": 0.2
+    },
+    "acceptance_score_type": "heuristic_weighted_score",
+    "calibration_note": "Not a calibrated probability."
+  }
+}

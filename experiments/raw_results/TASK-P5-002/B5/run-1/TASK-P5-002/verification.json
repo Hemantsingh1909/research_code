@@ -1,0 +1,156 @@
+{
+  "experiment_id": "TASK-P5-002-B5-RUN-1",
+  "run_id": "RUN-1",
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B5",
+  "generated_source_hashes": {
+    "file_handler.py": "b2b4105534c43b305c12333285375fa24f2ced9f2c5cf923c798336b09d13b5a",
+    "json_handler.py": "3c6f82ab8cd93fd225daba2a20e2a34c95b5b6fd85216ee34999fa71b9c4dff5",
+    "storage_error.py": "879ad42a822264435aa01010928e8b6688d3a40bab3ceb034e4f0e20c02dc3d2",
+    "student_record.py": "8b38357af2fdf1bb7850fe1d3058cc0299a78a85f7e21ac47fd10e502e8c8f98",
+    "student_record_manager.py": "9de42662b3fe31443651df2244c469ceb59c873e619105451014d18bc15fe729"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "d18e84d9bc05beaaf9996c72043236cc8d811b2a6d269a313d2ec20385ebd5f6",
+  "verification_timestamp": "2026-12-18T03:30:39.421634+00:00",
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "student_id": "S1",
+        "name": "Ada"
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": false,
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "internal_count": 1
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "unsupported",
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated"
+      ],
+      "returncode": 1,
+      "findings": [],
+      "stdout": "I001 [*] Import block is un-sorted or un-formatted\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:1:1\n  |\n1 | import os\n  | ^^^^^^^^^\n2 |\n3 | class FileHandler:\n  |\nhelp: Organize imports\n  |\n2 |\n3 +\n4 | class FileHandler:\n  |\n\nF821 Undefined name `List`\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:7:31\n  |\n5 |         self.file_path = file_path\n6 |\n7 |     def read_records(self) -> List[StudentRecord]:\n  |                               ^^^^\n8 |         if not os.path.exists(self.file_path):\n9 |             return []\n  |\n\nF821 Undefined name `StudentRecord`\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:7:36\n  |\n5 |         self.file_path = file_path\n6 |\n7 |     def read_records(self) -> List[StudentRecord]:\n  |                                    ^^^^^^^^^^^^^\n8 |         if not os.path.exists(self.file_path):\n9 |             return []\n  |\n\nF821 Undefined name `StudentRecord`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:11:21\n   |\n 9 |             return []\n10 |         with open(self.file_path, 'r') as file:\n11 |             return [StudentRecord(**record) for record in json.load(file)]\n   |                     ^^^^^^^^^^^^^\n12 |\n13 |     def write_records(self, records: List[StudentRecord]) -> None:\n   |\n\nF821 Undefined name `json`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:11:59\n   |\n 9 |             return []\n10 |         with open(self.file_path, 'r') as file:\n11 |             return [StudentRecord(**record) for record in json.load(file)]\n   |                                                           ^^^^\n12 |\n13 |     def write_records(self, records: List[StudentRecord]) -> None:\n   |\n\nF821 Undefined name `List`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:13:38\n   |\n11 |             return [StudentRecord(**record) for record in json.load(file)]\n12 |\n13 |     def write_records(self, records: List[StudentRecord]) -> None:\n   |                                      ^^^^\n14 |         with open(self.file_path, 'w') as file:\n15 |             json.dump([record.__dict__ for record in records], file, indent=4)\n   |\n\nF821 Undefined name `StudentRecord`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:13:43\n   |\n11 |             return [StudentRecord(**record) for record in json.load(file)]\n12 |\n13 |     def write_records(self, records: List[StudentRecord]) -> None:\n   |                                           ^^^^^^^^^^^^^\n14 |         with open(self.file_path, 'w') as file:\n15 |             json.dump([record.__dict__ for record in records], file, indent=4)\n   |\n\nF821 Undefined name `json`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/file_handler.py:15:13\n   |\n13 |     def write_records(self, records: List[StudentRecord]) -> None:\n14 |         with open(self.file_path, 'w') as file:\n15 |             json.dump([record.__dict__ for record in records], file, indent=4)\n   |             ^^^^\n\nI001 [*] Import block is un-sorted or un-formatted\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:1:1\n  |\n1 | import json\n  | ^^^^^^^^^^^\n2 |\n3 | class JSONHandler:\n  |\nhelp: Organize imports\n  |\n2 |\n3 +\n4 | class JSONHandler:\n  |\n\nF821 Undefined name `List`\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:7:31\n  |\n5 |         self.file_path = file_path\n6 |\n7 |     def load_records(self) -> List[StudentRecord]:\n  |                               ^^^^\n8 |         try:\n9 |             with open(self.file_path, 'r') as file:\n  |\n\nF821 Undefined name `StudentRecord`\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:7:36\n  |\n5 |         self.file_path = file_path\n6 |\n7 |     def load_records(self) -> List[StudentRecord]:\n  |                                    ^^^^^^^^^^^^^\n8 |         try:\n9 |             with open(self.file_path, 'r') as file:\n  |\n\nF821 Undefined name `StudentRecord`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:10:25\n   |\n 8 |         try:\n 9 |             with open(self.file_path, 'r') as file:\n10 |                 return [StudentRecord(**record) for record in json.load(file)]\n   |                         ^^^^^^^^^^^^^\n11 |         except json.JSONDecodeError:\n12 |             raise StorageError('Invalid JSON in storage file')\n   |\n\nF821 Undefined name `StorageError`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:12:19\n   |\n10 |                 return [StudentRecord(**record) for record in json.load(file)]\n11 |         except json.JSONDecodeError:\n12 |             raise StorageError('Invalid JSON in storage file')\n   |                   ^^^^^^^^^^^^\n13 |\n14 |     def save_records(self, records: List[StudentRecord]) -> None:\n   |\n\nF821 Undefined name `List`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:14:37\n   |\n12 |             raise StorageError('Invalid JSON in storage file')\n13 |\n14 |     def save_records(self, records: List[StudentRecord]) -> None:\n   |                                     ^^^^\n15 |         with open(self.file_path, 'w') as file:\n16 |             json.dump([record.__dict__ for record in records], file, indent=4)\n   |\n\nF821 Undefined name `StudentRecord`\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/json_handler.py:14:42\n   |\n12 |             raise StorageError('Invalid JSON in storage file')\n13 |\n14 |     def save_records(self, records: List[StudentRecord]) -> None:\n   |                                          ^^^^^^^^^^^^^\n15 |         with open(self.file_path, 'w') as file:\n16 |             json.dump([record.__dict__ for record in records], file, indent=4)\n   |\n\nUP035 `typing.List` is deprecated, use `list` instead\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/student_record_manager.py:1:1\n  |\n1 | from typing import List\n  | ^^^^^^^^^^^^^^^^^^^^^^^\n2 | from student_record import StudentRecord\n3 | from file_handler import FileHandler\n  |\n\nI001 [*] Import block is un-sorted or un-formatted\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/student_record_manager.py:1:1\n  |\n1 | / from typing import List\n2 | | from student_record import StudentRecord\n3 | | from file_handler import FileHandler\n4 | | from json_handler import JSONHandler\n5 | | from storage_error import StorageError\n  | |______________________________________^\n6 |\n7 |   class StudentRecordManager:\n  |\nhelp: Organize imports\n  |\n1 | from typing import List\n  - from student_record import StudentRecord\n2 +\n3 | from file_handler import FileHandler\n4 | from json_handler import JSONHandler\n5 | from storage_error import StorageError\n6 + from student_record import StudentRecord\n7 +\n8 |\n  |\n\nF401 [*] `storage_error.StorageError` imported but unused\n --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/student_record_manager.py:5:27\n  |\n3 | from file_handler import FileHandler\n4 | from json_handler import JSONHandler\n5 | from storage_error import StorageError\n  |                           ^^^^^^^^^^^^\n6 |\n7 | class StudentRecordManager:\n  |\nhelp: Remove unused import: `storage_error.StorageError`\n  |\n4 | from json_handler import JSONHandler\n  - from storage_error import StorageError\n5 |\n  |\n\nUP006 [*] Use `list` instead of `List` for type annotation\n  --> experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated/student_record_manager.py:35:32\n   |\n33 |             return False\n34 |\n35 |     def list_students(self) -> List[StudentRecord]:\n   |                                ^^^^\n36 |         return self.records[:]\n   |\nhelp: Replace with `list`\n   |\n34 |\n   -     def list_students(self) -> List[StudentRecord]:\n35 +     def list_students(self) -> list[StudentRecord]:\n36 |         return self.records[:]\n   |\n\nFound 19 errors.\n[*] 5 fixable with `--fix`.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-002/B5/run-1/TASK-P5-002/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Generic mutation policy not yet implemented"
+  },
+  "raw_output": {}
+}

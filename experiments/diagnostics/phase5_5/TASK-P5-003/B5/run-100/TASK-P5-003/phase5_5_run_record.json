@@ -1,0 +1,434 @@
+{
+  "task_id": "TASK-P5-003",
+  "baseline_id": "B5",
+  "run_number": 100,
+  "experiment_id": "P5_5_TASK-P5-003_B5_RUN_100",
+  "model": "qwen2.5-coder:7b",
+  "generation_status": "success",
+  "generation_error": null,
+  "generation_latency_seconds": [
+    35.1544,
+    36.8716,
+    83.7186
+  ],
+  "total_execution_time_seconds": 158.56743624999945,
+  "interface_compliance": "PASS",
+  "entry_point_exists": true,
+  "required_callable_compliance": [
+    {
+      "name": "add_book",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "borrow",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "is_available",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "return_book",
+      "exists": true,
+      "signature_matches": true
+    }
+  ],
+  "verification": {
+    "experiment_id": "P5_5_TASK-P5-003_B5_RUN_100",
+    "run_id": "RUN-100",
+    "task_id": "TASK-P5-003",
+    "baseline_id": "B5",
+    "generated_source_hashes": {
+      "application.py": "6a8a328a5bb90dc1d56f56f5e17e66b3cda49435b31b1257e169348d58661e08",
+      "borrowing_module.py": "d7195b8107dae6d2eeade788df4cbb1e3ad27fa6bb4c1b8c639ef1d6d1917e3a",
+      "catalog_module.py": "8b47b588ecd4f689f8979434ce079b7372e41523f7c804ca8249201709f8c18b",
+      "database_module.py": "bd5a8e51c9d54bab95a12bb236bcd2112f60cb52f4c20efbf7abbfea5d467485"
+    },
+    "oracle_version": "1.0",
+    "oracle_sha256": "e8c634299ff48283413d5e6868044f4322f395c8c816fab71d284c95562dcfe9",
+    "verification_timestamp": "2026-12-18T08:44:02.293465+00:00",
+    "verification_duration_seconds": 2.51419104100205,
+    "python_version": "3.14.0",
+    "docker_image": "python:3.11-slim",
+    "docker_digest": null,
+    "total_tests": 4,
+    "passed_tests": 0,
+    "failed_tests": 4,
+    "skipped_tests": 0,
+    "unsupported_tests": 0,
+    "infrastructure_errors": 0,
+    "test_results": [
+      {
+        "test_id": "TEST-1",
+        "requirement_ids": [
+          "REQ-1"
+        ],
+        "status": "failed",
+        "expected": {
+          "added": true,
+          "available": true
+        },
+        "actual": null,
+        "error": "ModuleNotFoundError: No module named 'catalog_module'",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 1.7198222909937613,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-2",
+        "requirement_ids": [
+          "REQ-2"
+        ],
+        "status": "failed",
+        "expected": {
+          "first": true,
+          "second": false
+        },
+        "actual": null,
+        "error": "ModuleNotFoundError: No module named 'catalog_module'",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.27525629100273363,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-3",
+        "requirement_ids": [
+          "REQ-3"
+        ],
+        "status": "failed",
+        "expected": {
+          "available_after_return": true
+        },
+        "actual": null,
+        "error": "ModuleNotFoundError: No module named 'catalog_module'",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.2625552079989575,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-4",
+        "requirement_ids": [
+          "NFR-1"
+        ],
+        "status": "failed",
+        "expected": "ValueError",
+        "actual": null,
+        "error": "ModuleNotFoundError: No module named 'catalog_module'",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.25122729199938476,
+        "timeout": false
+      }
+    ],
+    "requirement_to_test_mapping": {
+      "REQ-1": [
+        "TEST-1"
+      ],
+      "REQ-2": [
+        "TEST-2"
+      ],
+      "REQ-3": [
+        "TEST-3"
+      ],
+      "NFR-1": [
+        "TEST-4"
+      ]
+    },
+    "requirement_coverage": 1.0,
+    "requirement_satisfaction": 0.0,
+    "requirements_without_test_evidence": [],
+    "verification_status": "failed",
+    "interface_compliance": {
+      "status": "PASS",
+      "entry_point": "application.py",
+      "entry_point_exists": true,
+      "required_files_exist": true,
+      "required_callables": [
+        {
+          "name": "add_book",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "isbn",
+            "title"
+          ],
+          "actual_parameters": [
+            "isbn",
+            "title"
+          ],
+          "error": null
+        },
+        {
+          "name": "borrow",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "isbn",
+            "member_id"
+          ],
+          "actual_parameters": [
+            "isbn",
+            "member_id"
+          ],
+          "error": null
+        },
+        {
+          "name": "is_available",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "isbn"
+          ],
+          "actual_parameters": [
+            "isbn"
+          ],
+          "error": null
+        },
+        {
+          "name": "return_book",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "isbn"
+          ],
+          "actual_parameters": [
+            "isbn"
+          ],
+          "error": null
+        }
+      ],
+      "input_contract_status": "PASS",
+      "output_contract_status": "PASS",
+      "errors": []
+    },
+    "static_analysis": [
+      {
+        "tool": "ruff",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--output-format=json",
+          "experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated"
+        ],
+        "returncode": 1,
+        "findings": [
+          {
+            "cell": null,
+            "code": "I001",
+            "end_location": {
+              "column": 43,
+              "row": 3
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "from borrowing_module import BorrowingModule\nfrom catalog_module import CatalogModule\nfrom database_module import DatabaseModule\n\n",
+                  "end_location": {
+                    "column": 1,
+                    "row": 5
+                  },
+                  "location": {
+                    "column": 1,
+                    "row": 1
+                  }
+                }
+              ],
+              "message": "Organize imports"
+            },
+            "location": {
+              "column": 1,
+              "row": 1
+            },
+            "message": "Import block is un-sorted or un-formatted",
+            "name": "unsorted-imports",
+            "noqa_row": 1,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+          },
+          {
+            "cell": null,
+            "code": "SIM103",
+            "end_location": {
+              "column": 20,
+              "row": 11
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/borrowing_module.py",
+            "fix": {
+              "applicability": "unsafe",
+              "edits": [
+                {
+                  "content": "return self.database_module.borrow_book(isbn, member_id)",
+                  "end_location": {
+                    "column": 20,
+                    "row": 11
+                  },
+                  "location": {
+                    "column": 9,
+                    "row": 9
+                  }
+                }
+              ],
+              "message": "Replace with `return self.database_module.borrow_book(isbn, member_id)`"
+            },
+            "location": {
+              "column": 9,
+              "row": 9
+            },
+            "message": "Return the condition `self.database_module.borrow_book(isbn, member_id)` directly",
+            "name": "needless-bool",
+            "noqa_row": 9,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/needless-bool"
+          },
+          {
+            "cell": null,
+            "code": "SIM103",
+            "end_location": {
+              "column": 20,
+              "row": 16
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/borrowing_module.py",
+            "fix": {
+              "applicability": "unsafe",
+              "edits": [
+                {
+                  "content": "return self.database_module.return_book(isbn)",
+                  "end_location": {
+                    "column": 20,
+                    "row": 16
+                  },
+                  "location": {
+                    "column": 9,
+                    "row": 14
+                  }
+                }
+              ],
+              "message": "Replace with `return self.database_module.return_book(isbn)`"
+            },
+            "location": {
+              "column": 9,
+              "row": 14
+            },
+            "message": "Return the condition `self.database_module.return_book(isbn)` directly",
+            "name": "needless-bool",
+            "noqa_row": 14,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/needless-bool"
+          }
+        ],
+        "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 43,\n      \"row\": 3\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from borrowing_module import BorrowingModule\\nfrom catalog_module import CatalogModule\\nfrom database_module import DatabaseModule\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"SIM103\",\n    \"end_location\": {\n      \"column\": 20,\n      \"row\": 11\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/borrowing_module.py\",\n    \"fix\": {\n      \"applicability\": \"unsafe\",\n      \"edits\": [\n        {\n          \"content\": \"return self.database_module.borrow_book(isbn, member_id)\",\n          \"end_location\": {\n            \"column\": 20,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 9,\n            \"row\": 9\n          }\n        }\n      ],\n      \"message\": \"Replace with `return self.database_module.borrow_book(isbn, member_id)`\"\n    },\n    \"location\": {\n      \"column\": 9,\n      \"row\": 9\n    },\n    \"message\": \"Return the condition `self.database_module.borrow_book(isbn, member_id)` directly\",\n    \"name\": \"needless-bool\",\n    \"noqa_row\": 9,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/needless-bool\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"SIM103\",\n    \"end_location\": {\n      \"column\": 20,\n      \"row\": 16\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated/borrowing_module.py\",\n    \"fix\": {\n      \"applicability\": \"unsafe\",\n      \"edits\": [\n        {\n          \"content\": \"return self.database_module.return_book(isbn)\",\n          \"end_location\": {\n            \"column\": 20,\n            \"row\": 16\n          },\n          \"location\": {\n            \"column\": 9,\n            \"row\": 14\n          }\n        }\n      ],\n      \"message\": \"Replace with `return self.database_module.return_book(isbn)`\"\n    },\n    \"location\": {\n      \"column\": 9,\n      \"row\": 14\n    },\n    \"message\": \"Return the condition `self.database_module.return_book(isbn)` directly\",\n    \"name\": \"needless-bool\",\n    \"noqa_row\": 14,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/needless-bool\"\n  }\n]",
+        "stderr": ""
+      },
+      {
+        "tool": "bandit",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "bandit",
+          "-q",
+          "-f",
+          "json",
+          "experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated"
+        ],
+        "returncode": 0,
+        "findings": [],
+        "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T08:44:02Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+        "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003/generated), use -r flag to scan contents\n"
+      }
+    ],
+    "mutation_testing": {
+      "status": "completed",
+      "mutants_total": 5,
+      "mutants_killed": 5,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "reason": null
+    },
+    "raw_output": {
+      "TEST-1": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'catalog_module'\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-2": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'catalog_module'\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-3": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'catalog_module'\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-4": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'catalog_module'\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      }
+    }
+  },
+  "repair_attempts": [],
+  "repair_feedback": [],
+  "generation_attempt_records": [],
+  "decision": {
+    "task_id": "TASK-P5-003",
+    "decision": "repair",
+    "acceptance_score": 0.425,
+    "mandatory_gates_passed": false,
+    "reasons": [
+      "4 functional tests failed.",
+      "Ruff reported code-quality issues.",
+      "No contextual agent reliability estimates were supplied."
+    ],
+    "failed_gates": [
+      "functional_tests",
+      "ruff",
+      "agent_reliability_missing"
+    ],
+    "evidence_summary": {
+      "functional_score": 0.0,
+      "mutation_score": 1.0,
+      "static_analysis_score": 0.5,
+      "traceability_score": 1.0,
+      "agent_reliability_score": 0.0,
+      "weights": {
+        "functional": 0.3,
+        "mutation": 0.2,
+        "static_analysis": 0.15,
+        "traceability": 0.15,
+        "agent_reliability": 0.2
+      },
+      "acceptance_score_type": "heuristic_weighted_score",
+      "calibration_note": "Not a calibrated probability."
+    }
+  },
+  "task_dir": "experiments/diagnostics/phase5_5/TASK-P5-003/B5/run-100/TASK-P5-003"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-P5-008",
+  "title": "Text-Processing Utility",
+  "description": "Build a text utility that normalizes whitespace, counts words and extracts unique terms deterministically.",
+  "language": "Python",
+  "complexity": "basic",
+  "public_interface": [
+    {"name": "normalize_whitespace", "kind": "function", "signature": "normalize_whitespace(text: str) -> str", "description": "Collapse whitespace."},
+    {"name": "word_count", "kind": "function", "signature": "word_count(text: str) -> int", "description": "Count whitespace-separated words."},
+    {"name": "unique_terms", "kind": "function", "signature": "unique_terms(text: str) -> list[str]", "description": "Return sorted unique lowercase terms."}
+  ],
+  "functional_requirements": [
+    {"requirement_id": "REQ-1", "description": "Normalize whitespace.", "acceptance_criteria": ["Leading and trailing whitespace is removed.", "Runs of whitespace become one space."]},
+    {"requirement_id": "REQ-2", "description": "Count words.", "acceptance_criteria": ["Whitespace-separated tokens are counted.", "Empty text returns zero."]},
+    {"requirement_id": "REQ-3", "description": "Extract unique terms.", "acceptance_criteria": ["Terms are lowercased.", "Output is sorted and deduplicated."]}
+  ],
+  "non_functional_requirements": [
+    {"requirement_id": "NFR-1", "description": "Handle non-string input.", "acceptance_criteria": ["Non-string input raises TypeError."]}
+  ],
+  "edge_cases": [{"name": "Unicode whitespace", "description": "Unicode whitespace should be normalized.", "test_id": "TEST-1"}],
+  "error_handling": [{"condition": "Non-string input", "expected_error": "TypeError", "message": "Text operations require str input."}],
+  "acceptance_tests": [
+    {"test_id": "TEST-1", "requirement_ids": ["REQ-1"], "description": "Normalize whitespace.", "operation": "normalize_whitespace", "input": {"text": "  Alpha\t beta\n"}, "expected_output": "Alpha beta"},
+    {"test_id": "TEST-2", "requirement_ids": ["REQ-2"], "description": "Count words.", "operation": "word_count", "input": {"text": "one two three"}, "expected_output": 3},
+    {"test_id": "TEST-3", "requirement_ids": ["REQ-3"], "description": "Extract sorted unique terms.", "operation": "unique_terms", "input": {"text": "Beta alpha beta"}, "expected_output": ["alpha", "beta"]},
+    {"test_id": "TEST-4", "requirement_ids": ["NFR-1"], "description": "Reject non-string input.", "operation": "word_count", "input": {"text": 123}, "expected_error": "TypeError"}
+  ],
+  "requirement_test_mapping": {"REQ-1": ["TEST-1"], "REQ-2": ["TEST-2"], "REQ-3": ["TEST-3"], "NFR-1": ["TEST-4"]},
+  "oracle_provenance": {"source": "Hand-authored independent Phase 5 benchmark specification", "independent_of_generation": true, "generated_by_model": false},
+  "adapter": {"adapter_type": "python_callable", "entry_point": "application.py", "operation_map": {"normalize_whitespace": "normalize_whitespace", "word_count": "word_count", "unique_terms": "unique_terms"}}
+}

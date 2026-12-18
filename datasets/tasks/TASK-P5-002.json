@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-P5-002",
+  "title": "Student Record Manager",
+  "description": "Build a file-backed student record manager with validated IDs and names, persistence, search, deletion and safe JSON handling.",
+  "language": "Python",
+  "complexity": "intermediate",
+  "public_interface": [
+    {"name": "configure_storage", "kind": "function", "signature": "configure_storage(path: str) -> None", "description": "Configure the storage file."},
+    {"name": "add_student", "kind": "function", "signature": "add_student(student_id: str, name: str) -> bool", "description": "Add a unique student."},
+    {"name": "search_student", "kind": "function", "signature": "search_student(student_id: str) -> dict | None", "description": "Search a student."},
+    {"name": "delete_student", "kind": "function", "signature": "delete_student(student_id: str) -> bool", "description": "Delete a student."},
+    {"name": "list_students", "kind": "function", "signature": "list_students() -> list[dict]", "description": "Return a defensive copy."}
+  ],
+  "functional_requirements": [
+    {"requirement_id": "REQ-1", "description": "Persist valid student records.", "acceptance_criteria": ["A student survives a new manager instance.", "Duplicate IDs are rejected."]},
+    {"requirement_id": "REQ-2", "description": "Search and delete records.", "acceptance_criteria": ["Search returns the exact record.", "Deleting unknown IDs returns false."]},
+    {"requirement_id": "REQ-3", "description": "Handle corrupted storage.", "acceptance_criteria": ["Invalid JSON raises a defined storage error.", "No partial records are exposed."]}
+  ],
+  "non_functional_requirements": [
+    {"requirement_id": "NFR-1", "description": "Expose defensive collections.", "acceptance_criteria": ["Mutating list_students output does not alter internal state."]}
+  ],
+  "edge_cases": [{"name": "Corrupt JSON", "description": "Malformed storage must not escape raw JSON errors.", "test_id": "TEST-3"}],
+  "error_handling": [{"condition": "Corrupt JSON", "expected_error": "StorageError", "message": "Corrupted storage is converted to StorageError."}],
+  "acceptance_tests": [
+    {"test_id": "TEST-1", "requirement_ids": ["REQ-1"], "description": "Persist a student.", "operation": "add_reopen_search", "setup": [{"action": "write_file", "path": "/tmp/task-p5-002-test-1.json", "content": "[]"}], "operation_sequence": [{"callable_name": "configure_storage", "input": {"path": "/tmp/task-p5-002-test-1.json"}}, {"callable_name": "add_student", "input": {"student_id": "S1", "name": "Ada"}}, {"callable_name": "configure_storage", "input": {"path": "/tmp/task-p5-002-test-1.json"}}, {"callable_name": "search_student", "input": {"student_id": "S1"}}], "expected_output": {"student_id": "S1", "name": "Ada"}},
+    {"test_id": "TEST-2", "requirement_ids": ["REQ-2"], "description": "Delete an unknown student.", "operation": "delete_unknown", "setup": [{"action": "write_file", "path": "/tmp/task-p5-002-test-2.json", "content": "[]"}], "operation_sequence": [{"callable_name": "configure_storage", "input": {"path": "/tmp/task-p5-002-test-2.json"}}, {"callable_name": "delete_student", "input": {"student_id": "missing"}}], "expected_output": false},
+    {"test_id": "TEST-3", "requirement_ids": ["REQ-3"], "description": "Reject corrupt JSON.", "operation": "open_corrupt", "setup": [{"action": "write_file", "path": "/tmp/task-p5-002-test-3.json", "content": "{bad json"}], "operation_sequence": [{"callable_name": "configure_storage", "input": {"path": "/tmp/task-p5-002-test-3.json"}}], "expected_error": "StorageError"},
+    {"test_id": "TEST-4", "requirement_ids": ["NFR-1"], "description": "List output is defensive.", "operation": "mutate_list", "setup": [{"action": "write_file", "path": "/tmp/task-p5-002-test-4.json", "content": "[]"}], "operation_sequence": [{"callable_name": "configure_storage", "input": {"path": "/tmp/task-p5-002-test-4.json"}}, {"callable_name": "add_student", "input": {"student_id": "S1", "name": "Ada"}}, {"callable_name": "list_students", "mutate_result": "clear"}, {"callable_name": "list_students"}], "expected_output": [{"student_id": "S1", "name": "Ada"}]}
+  ],
+  "requirement_test_mapping": {"REQ-1": ["TEST-1"], "REQ-2": ["TEST-2"], "REQ-3": ["TEST-3"], "NFR-1": ["TEST-4"]},
+  "oracle_provenance": {"source": "Hand-authored independent Phase 5 benchmark specification", "independent_of_generation": true, "generated_by_model": false},
+  "adapter": {"adapter_type": "python_callable", "entry_point": "application.py", "operation_map": {}}
+}

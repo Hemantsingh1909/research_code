@@ -1,0 +1,617 @@
+{
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B2",
+  "run_number": 100,
+  "experiment_id": "P5_5_TASK-P5-001_B2_RUN_100",
+  "model": "qwen2.5-coder:7b",
+  "generation_status": "failed",
+  "generation_error": "Ollama request failed: timed out",
+  "generation_latency_seconds": [
+    31.4435
+  ],
+  "total_execution_time_seconds": 632.8166820410115,
+  "interface_compliance": null,
+  "entry_point_exists": null,
+  "required_callable_compliance": [],
+  "verification": {
+    "experiment_id": "P5_5_TASK-P5-001_B2_RUN_100",
+    "run_id": "RUN-100-ATTEMPT-1",
+    "task_id": "TASK-P5-001",
+    "baseline_id": "B2",
+    "generated_source_hashes": {
+      "application.py": "a0bcf496350ae755c1c44ab270e7e2ba35cb1f75b633ea4a717067b8756c9028"
+    },
+    "oracle_version": "1.0",
+    "oracle_sha256": "c284252ff67f276089a8702902efd224298ab37c39c93c46b58d0680fb4dc3dd",
+    "verification_timestamp": "2026-12-18T06:45:20.115701+00:00",
+    "verification_duration_seconds": 1.1187989160098368,
+    "python_version": "3.14.0",
+    "docker_image": "python:3.11-slim",
+    "docker_digest": null,
+    "total_tests": 5,
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "skipped_tests": 0,
+    "unsupported_tests": 0,
+    "infrastructure_errors": 0,
+    "test_results": [
+      {
+        "test_id": "TEST-1",
+        "requirement_ids": [
+          "REQ-1"
+        ],
+        "status": "failed",
+        "expected": {
+          "item_id": "A1",
+          "name": "Alpha"
+        },
+        "actual": {
+          "id": "A1",
+          "name": "Alpha"
+        },
+        "error": null,
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.28046870899561327,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-2",
+        "requirement_ids": [
+          "REQ-2"
+        ],
+        "status": "failed",
+        "expected": {
+          "item_id": "A1",
+          "name": "Beta"
+        },
+        "actual": {
+          "id": "A1",
+          "name": "Beta"
+        },
+        "error": null,
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.18232774999341927,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-3",
+        "requirement_ids": [
+          "REQ-3"
+        ],
+        "status": "passed",
+        "expected": {
+          "delete": true,
+          "read": null
+        },
+        "actual": {
+          "delete": true,
+          "read": null
+        },
+        "error": null,
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.19986441600485705,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-4",
+        "requirement_ids": [
+          "NFR-1"
+        ],
+        "status": "passed",
+        "expected": "ValueError",
+        "actual": null,
+        "error": "ValueError: Item ID and name cannot be empty",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.22535662500013132,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-5",
+        "requirement_ids": [
+          "REQ-1"
+        ],
+        "status": "passed",
+        "expected": "ValueError",
+        "actual": null,
+        "error": "ValueError: Item ID already exists",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.22735850000754,
+        "timeout": false
+      }
+    ],
+    "requirement_to_test_mapping": {
+      "REQ-1": [
+        "TEST-1",
+        "TEST-5"
+      ],
+      "REQ-2": [
+        "TEST-2"
+      ],
+      "REQ-3": [
+        "TEST-3"
+      ],
+      "NFR-1": [
+        "TEST-4"
+      ]
+    },
+    "requirement_coverage": 1.0,
+    "requirement_satisfaction": 0.5,
+    "requirements_without_test_evidence": [],
+    "verification_status": "failed",
+    "interface_compliance": {
+      "status": "PASS",
+      "entry_point": "application.py",
+      "entry_point_exists": true,
+      "required_files_exist": true,
+      "required_callables": [
+        {
+          "name": "create",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "item_id",
+            "name"
+          ],
+          "actual_parameters": [
+            "item_id",
+            "name"
+          ],
+          "error": null
+        },
+        {
+          "name": "delete",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "item_id"
+          ],
+          "actual_parameters": [
+            "item_id"
+          ],
+          "error": null
+        },
+        {
+          "name": "read",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "item_id"
+          ],
+          "actual_parameters": [
+            "item_id"
+          ],
+          "error": null
+        },
+        {
+          "name": "update",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "item_id",
+            "name"
+          ],
+          "actual_parameters": [
+            "item_id",
+            "name"
+          ],
+          "error": null
+        }
+      ],
+      "input_contract_status": "PASS",
+      "output_contract_status": "PASS",
+      "errors": []
+    },
+    "static_analysis": [
+      {
+        "tool": "ruff",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--output-format=json",
+          "experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated"
+        ],
+        "returncode": 0,
+        "findings": [],
+        "stdout": "[]",
+        "stderr": ""
+      },
+      {
+        "tool": "bandit",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "bandit",
+          "-q",
+          "-f",
+          "json",
+          "experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated"
+        ],
+        "returncode": 0,
+        "findings": [],
+        "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T06:45:20Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+        "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated), use -r flag to scan contents\n"
+      }
+    ],
+    "mutation_testing": {
+      "status": "completed",
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "reason": null
+    },
+    "raw_output": {
+      "TEST-1": {
+        "returncode": 0,
+        "stdout": "{\"actual\": {\"id\": \"A1\", \"name\": \"Alpha\"}, \"error\": null}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-2": {
+        "returncode": 0,
+        "stdout": "{\"actual\": {\"id\": \"A1\", \"name\": \"Beta\"}, \"error\": null}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-3": {
+        "returncode": 0,
+        "stdout": "{\"actual\": {\"delete\": true, \"read\": null}, \"error\": null}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-4": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ValueError: Item ID and name cannot be empty\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      },
+      "TEST-5": {
+        "returncode": 0,
+        "stdout": "{\"actual\": null, \"error\": \"ValueError: Item ID already exists\"}\n",
+        "stderr": "",
+        "timeout": false,
+        "infrastructure_error": null
+      }
+    }
+  },
+  "repair_attempts": [
+    {
+      "experiment_id": "P5_5_TASK-P5-001_B2_RUN_100",
+      "run_id": "RUN-100-ATTEMPT-1",
+      "task_id": "TASK-P5-001",
+      "baseline_id": "B2",
+      "generated_source_hashes": {
+        "application.py": "a0bcf496350ae755c1c44ab270e7e2ba35cb1f75b633ea4a717067b8756c9028"
+      },
+      "oracle_version": "1.0",
+      "oracle_sha256": "c284252ff67f276089a8702902efd224298ab37c39c93c46b58d0680fb4dc3dd",
+      "verification_timestamp": "2026-12-18T06:45:20.115701+00:00",
+      "verification_duration_seconds": 1.1187989160098368,
+      "python_version": "3.14.0",
+      "docker_image": "python:3.11-slim",
+      "docker_digest": null,
+      "total_tests": 5,
+      "passed_tests": 3,
+      "failed_tests": 2,
+      "skipped_tests": 0,
+      "unsupported_tests": 0,
+      "infrastructure_errors": 0,
+      "test_results": [
+        {
+          "test_id": "TEST-1",
+          "requirement_ids": [
+            "REQ-1"
+          ],
+          "status": "failed",
+          "expected": {
+            "item_id": "A1",
+            "name": "Alpha"
+          },
+          "actual": {
+            "id": "A1",
+            "name": "Alpha"
+          },
+          "error": null,
+          "stdout": "",
+          "stderr": "",
+          "exit_code": null,
+          "execution_time_seconds": 0.28046870899561327,
+          "timeout": false
+        },
+        {
+          "test_id": "TEST-2",
+          "requirement_ids": [
+            "REQ-2"
+          ],
+          "status": "failed",
+          "expected": {
+            "item_id": "A1",
+            "name": "Beta"
+          },
+          "actual": {
+            "id": "A1",
+            "name": "Beta"
+          },
+          "error": null,
+          "stdout": "",
+          "stderr": "",
+          "exit_code": null,
+          "execution_time_seconds": 0.18232774999341927,
+          "timeout": false
+        },
+        {
+          "test_id": "TEST-3",
+          "requirement_ids": [
+            "REQ-3"
+          ],
+          "status": "passed",
+          "expected": {
+            "delete": true,
+            "read": null
+          },
+          "actual": {
+            "delete": true,
+            "read": null
+          },
+          "error": null,
+          "stdout": "",
+          "stderr": "",
+          "exit_code": null,
+          "execution_time_seconds": 0.19986441600485705,
+          "timeout": false
+        },
+        {
+          "test_id": "TEST-4",
+          "requirement_ids": [
+            "NFR-1"
+          ],
+          "status": "passed",
+          "expected": "ValueError",
+          "actual": null,
+          "error": "ValueError: Item ID and name cannot be empty",
+          "stdout": "",
+          "stderr": "",
+          "exit_code": null,
+          "execution_time_seconds": 0.22535662500013132,
+          "timeout": false
+        },
+        {
+          "test_id": "TEST-5",
+          "requirement_ids": [
+            "REQ-1"
+          ],
+          "status": "passed",
+          "expected": "ValueError",
+          "actual": null,
+          "error": "ValueError: Item ID already exists",
+          "stdout": "",
+          "stderr": "",
+          "exit_code": null,
+          "execution_time_seconds": 0.22735850000754,
+          "timeout": false
+        }
+      ],
+      "requirement_to_test_mapping": {
+        "REQ-1": [
+          "TEST-1",
+          "TEST-5"
+        ],
+        "REQ-2": [
+          "TEST-2"
+        ],
+        "REQ-3": [
+          "TEST-3"
+        ],
+        "NFR-1": [
+          "TEST-4"
+        ]
+      },
+      "requirement_coverage": 1.0,
+      "requirement_satisfaction": 0.5,
+      "requirements_without_test_evidence": [],
+      "verification_status": "failed",
+      "interface_compliance": {
+        "status": "PASS",
+        "entry_point": "application.py",
+        "entry_point_exists": true,
+        "required_files_exist": true,
+        "required_callables": [
+          {
+            "name": "create",
+            "required_location": "application.py",
+            "exists": true,
+            "signature_matches": true,
+            "expected_parameters": [
+              "item_id",
+              "name"
+            ],
+            "actual_parameters": [
+              "item_id",
+              "name"
+            ],
+            "error": null
+          },
+          {
+            "name": "delete",
+            "required_location": "application.py",
+            "exists": true,
+            "signature_matches": true,
+            "expected_parameters": [
+              "item_id"
+            ],
+            "actual_parameters": [
+              "item_id"
+            ],
+            "error": null
+          },
+          {
+            "name": "read",
+            "required_location": "application.py",
+            "exists": true,
+            "signature_matches": true,
+            "expected_parameters": [
+              "item_id"
+            ],
+            "actual_parameters": [
+              "item_id"
+            ],
+            "error": null
+          },
+          {
+            "name": "update",
+            "required_location": "application.py",
+            "exists": true,
+            "signature_matches": true,
+            "expected_parameters": [
+              "item_id",
+              "name"
+            ],
+            "actual_parameters": [
+              "item_id",
+              "name"
+            ],
+            "error": null
+          }
+        ],
+        "input_contract_status": "PASS",
+        "output_contract_status": "PASS",
+        "errors": []
+      },
+      "static_analysis": [
+        {
+          "tool": "ruff",
+          "version": null,
+          "command": [
+            "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+            "-m",
+            "ruff",
+            "check",
+            "--output-format=json",
+            "experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated"
+          ],
+          "returncode": 0,
+          "findings": [],
+          "stdout": "[]",
+          "stderr": ""
+        },
+        {
+          "tool": "bandit",
+          "version": null,
+          "command": [
+            "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+            "-m",
+            "bandit",
+            "-q",
+            "-f",
+            "json",
+            "experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated"
+          ],
+          "returncode": 0,
+          "findings": [],
+          "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T06:45:20Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+          "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001/intermediate_sources/version-1/generated), use -r flag to scan contents\n"
+        }
+      ],
+      "mutation_testing": {
+        "status": "completed",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutants_survived": 0,
+        "mutation_score": 1.0,
+        "reason": null
+      },
+      "raw_output": {
+        "TEST-1": {
+          "returncode": 0,
+          "stdout": "{\"actual\": {\"id\": \"A1\", \"name\": \"Alpha\"}, \"error\": null}\n",
+          "stderr": "",
+          "timeout": false,
+          "infrastructure_error": null
+        },
+        "TEST-2": {
+          "returncode": 0,
+          "stdout": "{\"actual\": {\"id\": \"A1\", \"name\": \"Beta\"}, \"error\": null}\n",
+          "stderr": "",
+          "timeout": false,
+          "infrastructure_error": null
+        },
+        "TEST-3": {
+          "returncode": 0,
+          "stdout": "{\"actual\": {\"delete\": true, \"read\": null}, \"error\": null}\n",
+          "stderr": "",
+          "timeout": false,
+          "infrastructure_error": null
+        },
+        "TEST-4": {
+          "returncode": 0,
+          "stdout": "{\"actual\": null, \"error\": \"ValueError: Item ID and name cannot be empty\"}\n",
+          "stderr": "",
+          "timeout": false,
+          "infrastructure_error": null
+        },
+        "TEST-5": {
+          "returncode": 0,
+          "stdout": "{\"actual\": null, \"error\": \"ValueError: Item ID already exists\"}\n",
+          "stderr": "",
+          "timeout": false,
+          "infrastructure_error": null
+        }
+      }
+    }
+  ],
+  "repair_feedback": [
+    {
+      "timestamp_utc": "2026-12-18T06:45:20.355370+00:00",
+      "experiment_id": "P5_5_TASK-P5-001_B2_RUN_100",
+      "event_type": "repair_feedback",
+      "attempt": 1,
+      "feedback": "Independent verification failed. Failed tests: 2. Correct behavior without changing the canonical interface or acceptance outputs.",
+      "verification_status": "failed",
+      "interface_compliance": "PASS",
+      "failed_tests": 2,
+      "unsupported_tests": 0,
+      "infrastructure_errors": 0
+    }
+  ],
+  "generation_attempt_records": [
+    {
+      "timestamp_utc": "2026-12-18T06:45:18.996456+00:00",
+      "experiment_id": "P5_5_TASK-P5-001_B2_RUN_100",
+      "event_type": "self_correction_attempt",
+      "attempt": 1,
+      "task_id": "TASK-P5-001",
+      "prompt_sha256": "64a7dee3f4bf3335e7e4582582e51bf52228737cae6e2509eb808216879e3ab4",
+      "raw_response": "{\n  \"implementation_summary\": \"The provided specification outlines a basic CRUD (Create, Read, Update, Delete) application for named items with unique string identifiers. The application is implemented in Python and includes functions for creating, reading, updating, and deleting items. The implementation ensures that each item has a unique ID and that invalid input, such as empty IDs, is rejected. The application also includes tests to verify the functionality of each operation, including handling of duplicate IDs and invalid input.\",\n  \"files\": [\n    {\n      \"path\": \"application.py\",\n      \"purpose\": \"Entry point for the CRUD application. Contains the implementation of the create, read, update, and delete functions.\",\n      \"content\": \"```python\\nclass ItemStore:\\n    def __init__(self):\\n        self.items = {}\\n\\n    def create(self, item_id: str, name: str) -> dict:\\n        if not item_id or not name:\\n            raise ValueError('Item ID and name cannot be empty')\\n        if item_id in self.items:\\n            raise ValueError('Item ID already exists')\\n        self.items[item_id] = {'id': item_id, 'name': name}\\n        return self.items[item_id]\\n\\n    def read(self, item_id: str) -> dict | None:\\n        return self.items.get(item_id)\\n\\n    def update(self, item_id: str, name: str) -> bool:\\n        if not item_id or not name:\\n            raise ValueError('Item ID and name cannot be empty')\\n        if item_id not in self.items:\\n            return False\\n        self.items[item_id]['name'] = name\\n        return True\\n\\n    def delete(self, item_id: str) -> bool:\\n        if item_id not in self.items:\\n            return False\\n        del self.items[item_id]\\n        return True\\n\\nitem_store = ItemStore()\\n\\n# Public interface functions\\ndef create(item_id: str, name: str) -> dict:\\n    return item_store.create(item_id, name)\\n\\ndef read(item_id: str) -> dict | None:\\n    return item_store.read(item_id)\\n\\ndef update(item_id: str, name: str) -> bool:\\n    return item_store.update(item_id, name)\\n\\ndef delete(item_id: str) -> bool:\\n    return item_store.delete(item_id)\\n```\"\n    }\n  ]\n}",
+      "source_hashes": {
+        "application.py": "a0bcf496350ae755c1c44ab270e7e2ba35cb1f75b633ea4a717067b8756c9028"
+      },
+      "prompt_eval_count": 1854,
+      "eval_count": 516,
+      "latency_seconds": 31.4435
+    }
+  ],
+  "decision": null,
+  "task_dir": "experiments/diagnostics/phase5_5/TASK-P5-001/B2/run-100/TASK-P5-001"
+}

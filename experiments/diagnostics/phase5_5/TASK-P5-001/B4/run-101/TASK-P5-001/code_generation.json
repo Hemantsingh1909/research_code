@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The application is implemented as a simple in-memory CRUD system using Python. It uses a dictionary to store items, ensuring deterministic behavior and in-memory persistence. The application handles concurrency using locks to prevent race conditions.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "The entry-point file that exposes the required public callable functions.",
+      "content": "from item_store import create, read, update, delete\n\n__all__ = ['create', 'read', 'update', 'delete']"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Manages the in-memory storage of items.",
+      "content": "from item_validator import validate_id, validate_name\nfrom threading import Lock\n\n_item_store = {}\n_id_locks = {}\n\ndef _get_lock(item_id):\n    if item_id not in _id_locks:\n        _id_locks[item_id] = Lock()\n    return _id_locks[item_id]\n\ndef create(item_id: str, name: str) -> dict:\n    validate_id(item_id)\n    validate_name(name)\n    with _get_lock(item_id):\n        if item_id in _item_store:\n            raise ValueError('Duplicate ID')\n        _item_store[item_id] = {'id': item_id, 'name': name}\n        return _item_store[item_id]\n\ndef read(item_id: str) -> dict | None:\n    with _get_lock(item_id):\n        return _item_store.get(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    validate_id(item_id)\n    validate_name(name)\n    with _get_lock(item_id):\n        if item_id in _item_store:\n            _item_store[item_id]['name'] = name\n            return True\n        return False\n\ndef delete(item_id: str) -> bool:\n    with _get_lock(item_id):\n        if item_id in _item_store:\n            del _item_store[item_id]\n            return True\n        return False"
+    },
+    {
+      "path": "item_validator.py",
+      "purpose": "Validates input data to ensure it meets the requirements.",
+      "content": "def validate_id(item_id: str) -> None:\n    if not item_id:\n        raise ValueError('Empty ID')\n\ndef validate_name(name: str) -> None:\n    if not name:\n        raise ValueError('Empty name')"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

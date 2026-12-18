@@ -1,0 +1,27 @@
+{
+  "implementation_summary": "The library management system will be implemented as a microservice architecture with a single service handling all operations. The service will be implemented in Python and will use a relational database to store book and member information. The system will include a user interface for interacting with the service and a set of tests to ensure the system meets the requirements.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the library management system. Exposes all required public callable functions.",
+      "content": "from library_service import add_book, borrow, return_book, is_available\n\n__all__ = ['add_book', 'borrow', 'return_book', 'is_available']"
+    },
+    {
+      "path": "library_service.py",
+      "purpose": "Handles all operations related to the library management system, including adding books, borrowing and returning books, and reporting availability.",
+      "content": "from database_service import DatabaseService\n\nclass LibraryService:\n    def __init__(self):\n        self.database_service = DatabaseService()\n\n    def add_book(self, isbn: str, title: str) -> bool:\n        return self.database_service.add_book(isbn, title)\n\n    def borrow(self, isbn: str, member_id: str) -> bool:\n        return self.database_service.borrow(isbn, member_id)\n\n    def return_book(self, isbn: str) -> bool:\n        return self.database_service.return_book(isbn)\n\n    def is_available(self, isbn: str) -> bool:\n        return self.database_service.is_available(isbn)\n\nlibrary_service = LibraryService()"
+    },
+    {
+      "path": "database_service.py",
+      "purpose": "Handles all database operations related to the library management system, including adding books, borrowing and returning books, and reporting availability.",
+      "content": "from database import Database\n\nclass DatabaseService:\n    def __init__(self):\n        self.database = Database()\n\n    def add_book(self, isbn: str, title: str) -> bool:\n        if not isbn or not title:\n            raise ValueError('ISBN and title must be provided')\n        return self.database.add_book(isbn, title)\n\n    def borrow(self, isbn: str, member_id: str) -> bool:\n        if not isbn or not member_id:\n            raise ValueError('ISBN and member ID must be provided')\n        return self.database.borrow(isbn, member_id)\n\n    def return_book(self, isbn: str) -> bool:\n        if not isbn:\n            raise ValueError('ISBN must be provided')\n        return self.database.return_book(isbn)\n\n    def is_available(self, isbn: str) -> bool:\n        if not isbn:\n            raise ValueError('ISBN must be provided')\n        return self.database.is_available(isbn)\n\ndatabase_service = DatabaseService()"
+    },
+    {
+      "path": "database.py",
+      "purpose": "Handles all database operations related to the library management system, including adding books, borrowing and returning books, and reporting availability.",
+      "content": "class Database:\n    def __init__(self):\n        self.books = {}\n        self.borrowed_books = {}\n\n    def add_book(self, isbn: str, title: str) -> bool:\n        if isbn in self.books:\n            return False\n        self.books[isbn] = {'title': title, 'available': True}\n        return True\n\n    def borrow(self, isbn: str, member_id: str) -> bool:\n        if isbn not in self.books or not self.books[isbn]['available']:\n            return False\n        if isbn in self.borrowed_books:\n            self.borrowed_books[isbn].append(member_id)\n        else:\n            self.borrowed_books[isbn] = [member_id]\n        self.books[isbn]['available'] = False\n        return True\n\n    def return_book(self, isbn: str) -> bool:\n        if isbn not in self.borrowed_books or not self.borrowed_books[isbn]:\n            return False\n        member_id = self.borrowed_books[isbn].pop()\n        if not self.borrowed_books[isbn]:\n            del self.borrowed_books[isbn]\n        self.books[isbn]['available'] = True\n        return True\n\n    def is_available(self, isbn: str) -> bool:\n        if isbn not in self.books:\n            raise LookupError('Unknown catalog entry')\n        return self.books[isbn]['available']\n\ndatabase = Database()"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

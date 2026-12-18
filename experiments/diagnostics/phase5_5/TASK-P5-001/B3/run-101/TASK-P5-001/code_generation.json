@@ -1,0 +1,17 @@
+{
+  "implementation_summary": "The application is implemented as a Python module named `application.py` with four module-level functions: `create`, `read`, `update`, and `delete`. These functions manage an in-memory dictionary to store items with unique IDs and non-empty names. Input validation and error handling are enforced as specified.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the CRUD application.",
+      "content": "from item_store import create, read, update, delete\n\n__all__ = ['create', 'read', 'update', 'delete']"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Contains the implementation of the CRUD operations.",
+      "content": "item_storage = {}\n\ndef create(item_id: str, name: str) -> dict:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id in item_storage:\n        raise ValueError('Duplicate item ID')\n    item_storage[item_id] = {'item_id': item_id, 'name': name}\n    return item_storage[item_id]\n\ndef read(item_id: str) -> dict | None:\n    return item_storage.get(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id not in item_storage:\n        return False\n    item_storage[item_id]['name'] = name\n    return True\n\ndef delete(item_id: str) -> bool:\n    if item_id in item_storage:\n        del item_storage[item_id]\n        return True\n    return False"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

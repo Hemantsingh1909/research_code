@@ -1,0 +1,27 @@
+{
+  "implementation_summary": "The solution is implemented as a Python module that manages student records stored in a JSON file. The module provides functions for configuring storage, adding students, searching for students, deleting students, and listing all students. Error handling is implemented to manage corrupted storage and other potential issues.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the student record manager.",
+      "content": "from student_record_manager import configure_storage, add_student, search_student, delete_student, list_students\n\n__all__ = ['configure_storage', 'add_student', 'search_student', 'delete_student', 'list_students']"
+    },
+    {
+      "path": "student_record_manager.py",
+      "purpose": "Manages student records stored in a JSON file.",
+      "content": "import json\nimport os\nfrom storage import read_records, write_records\nfrom errors import StorageError\n\nSTUDENT_RECORDS = []\nSTORAGE_PATH = ''\n\n\ndef configure_storage(path: str) -> None:\n    global STORAGE_PATH\n    STORAGE_PATH = path\n    try:\n        global STUDENT_RECORDS\n        STUDENT_RECORDS = read_records(path)\n    except json.JSONDecodeError:\n        raise StorageError('Corrupted storage')\n\n\ndef add_student(student_id: str, name: str) -> bool:\n    if not student_id or not name:\n        raise ValueError('Invalid student ID or name')\n    if any(record['student_id'] == student_id for record in STUDENT_RECORDS):\n        return False\n    STUDENT_RECORDS.append({'student_id': student_id, 'name': name})\n    write_records(STORAGE_PATH, STUDENT_RECORDS)\n    return True\n\n\ndef search_student(student_id: str) -> dict | None:\n    return next((record for record in STUDENT_RECORDS if record['student_id'] == student_id), None)\n\n\ndef delete_student(student_id: str) -> bool:\n    global STUDENT_RECORDS\n    student_record = search_student(student_id)\n    if student_record:\n        STUDENT_RECORDS.remove(student_record)\n        write_records(STORAGE_PATH, STUDENT_RECORDS)\n        return True\n    return False\n\n\ndef list_students() -> list[dict]:\n    return STUDENT_RECORDS.copy()"
+    },
+    {
+      "path": "storage.py",
+      "purpose": "Handles reading and writing student records to a JSON file.",
+      "content": "import json\n\n\ndef read_records(path: str) -> list[dict]:\n    with open(path, 'r') as file:\n        return json.load(file)\n\n\ndef write_records(path: str, records: list[dict]) -> None:\n    with open(path, 'w') as file:\n        json.dump(records, file, indent=4)"
+    },
+    {
+      "path": "errors.py",
+      "purpose": "Defines custom exceptions for storage-related errors.",
+      "content": "class StorageError(Exception):\n    pass"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

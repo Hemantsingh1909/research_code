@@ -1,0 +1,80 @@
+{
+  "task_summary": "Implement a deterministic in-memory CRUD application for named items with unique string identifiers and non-empty names.",
+  "scope_in": [
+    "In-memory storage",
+    "Unique string identifiers",
+    "Non-empty names"
+  ],
+  "scope_out": [
+    "Persistence to disk",
+    "External database connections",
+    "User interface"
+  ],
+  "ambiguities": [],
+  "assumptions": [
+    "The application will run in a controlled environment with sufficient memory.",
+    "The application will be used by a single user or a limited number of users concurrently."
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-1",
+      "description": "Create records with unique IDs.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A new ID is stored and returned.",
+        "A duplicate ID is rejected."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "The application must handle ID uniqueness internally."
+      ]
+    },
+    {
+      "requirement_id": "REQ-2",
+      "description": "Read and update records.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "An existing record is returned.",
+        "Updates change only the named record."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "The application must maintain the integrity of the data during updates."
+      ]
+    },
+    {
+      "requirement_id": "REQ-3",
+      "description": "Delete records.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "Deleting an existing ID returns true.",
+        "Deleting an unknown ID returns false."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "The application must handle the deletion of non-existent records gracefully."
+      ]
+    },
+    {
+      "requirement_id": "NFR-1",
+      "description": "Reject invalid input without leaking internal state.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "Empty IDs and names raise ValueError."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "The application must provide clear error handling for invalid input."
+      ]
+    }
+  ],
+  "clarification_needed": false
+}

@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The application will be implemented in Python with a focus on in-memory storage and deterministic behavior. The entry-point file will expose the required public callable functions directly. Helper modules will be used to manage the in-memory data store and provide the public interface for interacting with the item store.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file for the application. Exposes the required public callable functions directly.",
+      "content": "from item_service import ItemService\n\nitem_service = ItemService()\n\ndef create(item_id: str, name: str) -> dict:\n    return item_service.create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return item_service.read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return item_service.update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return item_service.delete(item_id)"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Manages the in-memory storage of items.",
+      "content": "class ItemStore:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Empty item ID or name')\n        if item_id in self.items:\n            raise ValueError('Duplicate ID')\n        self.items[item_id] = {'id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Empty item ID or name')\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id not in self.items:\n            return False\n        del self.items[item_id]\n        return True"
+    },
+    {
+      "path": "item_service.py",
+      "purpose": "Provides the public interface for interacting with the item store.",
+      "content": "from item_store import ItemStore\n\nitem_store = ItemStore()\n\nclass ItemService:\n    def create(self, item_id: str, name: str) -> dict:\n        return item_store.create(item_id, name)\n\n    def read(self, item_id: str) -> dict | None:\n        return item_store.read(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        return item_store.update(item_id, name)\n\n    def delete(self, item_id: str) -> bool:\n        return item_store.delete(item_id)"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

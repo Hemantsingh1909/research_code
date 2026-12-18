@@ -1,0 +1,27 @@
+{
+  "implementation_summary": "The implementation will include three modules: `config.py`, `storage.py`, and `operations.py`. The `config.py` module will handle the configuration of the storage file path. The `storage.py` module will manage reading, writing, and validating student records. The `operations.py` module will provide operations to add, search, delete, and list student records. The entry-point file `application.py` will re-export all required public callables as module-level functions.",
+  "files": [
+    {
+      "path": "config.py",
+      "purpose": "Handles configuration of the storage file path.",
+      "content": "def configure_storage(path: str) -> None:\n    pass"
+    },
+    {
+      "path": "storage.py",
+      "purpose": "Handles reading, writing, and validating student records.",
+      "content": "import json\nfrom typing import List, Dict\nfrom config import get_storage_path\n\nStudentRecord = Dict[str, str]\n\nclass StorageError(Exception):\n    pass\n\ndef load_students() -> List[StudentRecord]:\n    try:\n        with open(get_storage_path(), 'r') as file:\n            return json.load(file)\n    except (FileNotFoundError, json.JSONDecodeError) as e:\n        raise StorageError(f'Invalid JSON: {e}')\n\n\ndef save_students(students: List[StudentRecord]) -> None:\n    with open(get_storage_path(), 'w') as file:\n        json.dump(students, file, indent=4)\n\n\ndef validate_student(student: StudentRecord) -> bool:\n    return 'student_id' in student and 'name' in student\n"
+    },
+    {
+      "path": "operations.py",
+      "purpose": "Provides operations to add, search, delete, and list student records.",
+      "content": "from typing import List, Dict\nfrom storage import load_students, save_students, validate_student, StorageError\n\nStudentRecord = Dict[str, str]\n\nstudents: List[StudentRecord] = []\n\n\ndef add_student(student_id: str, name: str) -> bool:\n    if not validate_student({'student_id': student_id, 'name': name}):\n        return False\n    if any(student['student_id'] == student_id for student in students):\n        return False\n    students.append({'student_id': student_id, 'name': name})\n    save_students(students)\n    return True\n\n\ndef search_student(student_id: str) -> Dict[str, str] | None:\n    for student in students:\n        if student['student_id'] == student_id:\n            return student\n    return None\n\n\ndef delete_student(student_id: str) -> bool:\n    global students\n    students = [student for student in students if student['student_id'] != student_id]\n    save_students(students)\n    return True\n\n\ndef list_students() -> List[Dict[str, str]]:\n    return students.copy()\n"
+    },
+    {
+      "path": "application.py",
+      "purpose": "Re-exports all required public callables as module-level functions.",
+      "content": "from config import configure_storage\nfrom operations import add_student, search_student, delete_student, list_students\n\n__all__ = ['configure_storage', 'add_student', 'search_student', 'delete_student', 'list_students']\n"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

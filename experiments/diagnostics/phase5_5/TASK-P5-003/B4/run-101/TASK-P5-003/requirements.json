@@ -1,0 +1,78 @@
+{
+  "task_summary": "Implement a Library Management System with specified public interface, functional requirements, non-functional requirements, edge cases, independent acceptance tests, error handling, adapter contract, entry point file, and required module-level callable functions.",
+  "scope_in": [
+    "Public interface functions: add_book, borrow, return_book, is_available"
+  ],
+  "scope_out": [
+    "Database management, user interface, external integrations"
+  ],
+  "ambiguities": [],
+  "assumptions": [
+    "ISBN is a unique identifier for each book.",
+    "Books can only be borrowed if they are available.",
+    "Books can only be returned if they are currently borrowed.",
+    "ISBN and member IDs are required for borrowing and returning books."
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-1",
+      "description": "Maintain a unique catalog.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A unique ISBN is added.",
+        "Duplicate ISBNs are rejected."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "ISBN is a unique identifier for each book."
+      ]
+    },
+    {
+      "requirement_id": "REQ-2",
+      "description": "Borrow available books.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A borrow changes availability.",
+        "An unavailable book cannot be borrowed."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "Books can only be borrowed if they are available."
+      ]
+    },
+    {
+      "requirement_id": "REQ-3",
+      "description": "Return borrowed books.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A return restores availability.",
+        "Returning an available book fails."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "Books can only be returned if they are currently borrowed."
+      ]
+    },
+    {
+      "requirement_id": "NFR-1",
+      "description": "Use explicit validation.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "Empty ISBN or member IDs raise ValueError."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "ISBN and member IDs are required for borrowing and returning books."
+      ]
+    }
+  ],
+  "clarification_needed": false
+}

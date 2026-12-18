@@ -1,0 +1,281 @@
+{
+  "experiment_id": "TASK-P5-001-B1-RUN-5",
+  "run_id": "RUN-5",
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B1",
+  "generated_source_hashes": {
+    "application.py": "2c7db609c350e4beb0ffb741b95ef37eae52f002a328cfb53c54e0207d688a09"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "8ccb6c329e2f973c7a36963c9a217fa0bbaaab985ba9f2fe4a20e1e0c052d0a2",
+  "verification_timestamp": "2026-12-18T03:53:06.797102+00:00",
+  "verification_duration_seconds": 0.007787791997543536,
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Alpha"
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Beta"
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "delete": true,
+        "read": null
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "REQ-1",
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1",
+      "TEST-4"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "failed",
+  "interface_compliance": {
+    "status": "FAIL",
+    "entry_point": "application.py",
+    "entry_point_exists": true,
+    "required_files_exist": true,
+    "required_callables": [
+      {
+        "name": "create",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create is missing or has an incorrect signature"
+      },
+      {
+        "name": "create_delete_read",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "create_invalid",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "create_then_read",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "create_update_read",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "old_name",
+          "new_name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "old_name",
+          "new_name"
+        ],
+        "error": null
+      },
+      {
+        "name": "delete",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable delete is missing or has an incorrect signature"
+      },
+      {
+        "name": "read",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable read is missing or has an incorrect signature"
+      },
+      {
+        "name": "update",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable update is missing or has an incorrect signature"
+      }
+    ],
+    "input_contract_status": "FAIL",
+    "output_contract_status": "PASS",
+    "errors": []
+  },
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/raw_results/TASK-P5-001/B1/run-5/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/raw_results/TASK-P5-001/B1/run-5/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T03:53:06Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-001/B1/run-5/TASK-P5-001/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Mutation testing requires an explicit adapter"
+  },
+  "raw_output": {}
+}

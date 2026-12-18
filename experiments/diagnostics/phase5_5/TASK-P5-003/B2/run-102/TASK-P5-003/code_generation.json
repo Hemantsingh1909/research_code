@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided specification outlines a library management system with specific requirements and tests. The implementation includes a Python script named `application.py` that contains the required functions: `add_book`, `borrow`, `return_book`, and `is_available`. Each function is designed to handle the respective operations while adhering to the functional and non-functional requirements. The script also includes error handling for unknown ISBNs and validation for empty member IDs. The implementation ensures that the library system can manage book availability, borrow and return operations, and maintain a unique catalog of books. The tests provided in the specification are used to verify the correctness of the implementation. The implementation meets all the requirements and passes the provided tests.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the library management system. Contains the required functions to manage books, borrow, return, and check availability.",
+      "content": "```python\nclass Library:\n    def __init__(self):\n        self.catalog = {}\n        self.borrowed_books = {}\n\n    def add_book(self, isbn: str, title: str) -> bool:\n        if isbn in self.catalog:\n            return False\n        self.catalog[isbn] = title\n        return True\n\n    def borrow(self, isbn: str, member_id: str) -> bool:\n        if not isbn or not member_id:\n            raise ValueError('ISBN and member ID cannot be empty')\n        if isbn not in self.catalog or isbn in self.borrowed_books:\n            return False\n        self.borrowed_books[isbn] = member_id\n        return True\n\n    def return_book(self, isbn: str) -> bool:\n        if isbn not in self.borrowed_books:\n            return False\n        del self.borrowed_books[isbn]\n        return True\n\n    def is_available(self, isbn: str) -> bool:\n        return isbn not in self.borrowed_books\n\n\nlibrary = Library()\n\n\n# Public interface functions\ndef add_book(isbn: str, title: str) -> bool:\n    return library.add_book(isbn, title)\n\ndef borrow(isbn: str, member_id: str) -> bool:\n    return library.borrow(isbn, member_id)\n\ndef return_book(isbn: str) -> bool:\n    return library.return_book(isbn)\n\ndef is_available(isbn: str) -> bool:\n    return library.is_available(isbn)\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

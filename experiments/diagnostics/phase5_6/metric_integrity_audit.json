@@ -1,0 +1,57 @@
+{
+  "original_runs": 45,
+  "successful_generations": 40,
+  "run_record_verification_fields": 43,
+  "final_verification_files": 35,
+  "repair_attempt_verification_files": 18,
+  "failed_b2_runs_with_attempt_reports": [
+    "TASK-P5-001/B2/run-100",
+    "TASK-P5-001/B2/run-101",
+    "TASK-P5-003/B2/run-100"
+  ],
+  "discrepancy_explanation": "The 43 verification fields equal 40 successful generations plus three failed B2 original runs that still contain repair-attempt verification reports. The 53 physical verification files equal 35 final verification.json files plus 18 intermediate repair reports.",
+  "reporting_logic_issue": "Verification report count is not a generation-success count. The run record's verification field is populated from the final repair attempt even when generation_status is failed.",
+  "b3_audit_verification_reports": 9,
+  "phase5_5_run_records": 45,
+  "reference_oracle_validation": [
+    {
+      "task_id": "TASK-P5-001",
+      "status": "passed",
+      "interface": "PASS",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "task_id": "TASK-P5-002",
+      "status": "passed",
+      "interface": "PASS",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "task_id": "TASK-P5-003",
+      "status": "passed",
+      "interface": "PASS",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "docker_reference_validation": [
+    {
+      "task_id": "TASK-P5-001",
+      "status": "passed",
+      "interface": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "infrastructure_errors": 0
+    },
+    {
+      "task_id": "TASK-P5-002",
+      "status": "passed",
+      "interface": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "infrastructure_errors": 0
+    }
+  ]
+}

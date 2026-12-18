@@ -1,0 +1,346 @@
+{
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B4",
+  "run_number": 100,
+  "experiment_id": "P5_5_TASK-P5-002_B4_RUN_100",
+  "model": "qwen2.5-coder:7b",
+  "generation_status": "success",
+  "generation_error": null,
+  "generation_latency_seconds": [
+    31.763,
+    37.4793,
+    83.5223
+  ],
+  "total_execution_time_seconds": 153.0407327080029,
+  "interface_compliance": "FAIL",
+  "entry_point_exists": false,
+  "required_callable_compliance": [
+    {
+      "name": "add_student",
+      "exists": false,
+      "signature_matches": false
+    },
+    {
+      "name": "configure_storage",
+      "exists": false,
+      "signature_matches": false
+    },
+    {
+      "name": "delete_student",
+      "exists": false,
+      "signature_matches": false
+    },
+    {
+      "name": "list_students",
+      "exists": false,
+      "signature_matches": false
+    },
+    {
+      "name": "search_student",
+      "exists": false,
+      "signature_matches": false
+    }
+  ],
+  "verification": {
+    "experiment_id": "P5_5_TASK-P5-002_B4_RUN_100",
+    "run_id": "RUN-100",
+    "task_id": "TASK-P5-002",
+    "baseline_id": "B4",
+    "generated_source_hashes": {
+      "student_record_manager.py": "d00338f257127e57e75faab847fcf10d32f08812d721bcb3605c48d07840a5bd"
+    },
+    "oracle_version": "1.0",
+    "oracle_sha256": "1a0961c024ae18948e95d13c5953619487cfc362b418a39ed85a1d7613be5865",
+    "verification_timestamp": "2026-12-18T07:52:15.106896+00:00",
+    "verification_duration_seconds": 0.0022419170127250254,
+    "python_version": "3.14.0",
+    "docker_image": "python:3.11-slim",
+    "docker_digest": null,
+    "total_tests": 4,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "unsupported_tests": 4,
+    "infrastructure_errors": 0,
+    "test_results": [
+      {
+        "test_id": "TEST-1",
+        "requirement_ids": [
+          "REQ-1"
+        ],
+        "status": "unsupported",
+        "expected": {
+          "student_id": "S1",
+          "name": "Ada"
+        },
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-2",
+        "requirement_ids": [
+          "REQ-2"
+        ],
+        "status": "unsupported",
+        "expected": false,
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-3",
+        "requirement_ids": [
+          "REQ-3"
+        ],
+        "status": "unsupported",
+        "expected": null,
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-4",
+        "requirement_ids": [
+          "NFR-1"
+        ],
+        "status": "unsupported",
+        "expected": [
+          {
+            "student_id": "S1",
+            "name": "Ada"
+          }
+        ],
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      }
+    ],
+    "requirement_to_test_mapping": {
+      "REQ-1": [
+        "TEST-1"
+      ],
+      "REQ-2": [
+        "TEST-2"
+      ],
+      "REQ-3": [
+        "TEST-3"
+      ],
+      "NFR-1": [
+        "TEST-4"
+      ]
+    },
+    "requirement_coverage": 0.0,
+    "requirement_satisfaction": 0.0,
+    "requirements_without_test_evidence": [
+      "NFR-1",
+      "REQ-1",
+      "REQ-2",
+      "REQ-3"
+    ],
+    "verification_status": "failed",
+    "interface_compliance": {
+      "status": "FAIL",
+      "entry_point": "application.py",
+      "entry_point_exists": false,
+      "required_files_exist": false,
+      "required_callables": [
+        {
+          "name": "add_student",
+          "required_location": "application.py",
+          "exists": false,
+          "signature_matches": false,
+          "expected_parameters": [
+            "student_id",
+            "name"
+          ],
+          "actual_parameters": [],
+          "error": "Required callable add_student is missing or has an incorrect signature"
+        },
+        {
+          "name": "configure_storage",
+          "required_location": "application.py",
+          "exists": false,
+          "signature_matches": false,
+          "expected_parameters": [
+            "path"
+          ],
+          "actual_parameters": [],
+          "error": "Required callable configure_storage is missing or has an incorrect signature"
+        },
+        {
+          "name": "delete_student",
+          "required_location": "application.py",
+          "exists": false,
+          "signature_matches": false,
+          "expected_parameters": [
+            "student_id"
+          ],
+          "actual_parameters": [],
+          "error": "Required callable delete_student is missing or has an incorrect signature"
+        },
+        {
+          "name": "list_students",
+          "required_location": "application.py",
+          "exists": false,
+          "signature_matches": false,
+          "expected_parameters": [],
+          "actual_parameters": [],
+          "error": "Required callable list_students is missing or has an incorrect signature"
+        },
+        {
+          "name": "search_student",
+          "required_location": "application.py",
+          "exists": false,
+          "signature_matches": false,
+          "expected_parameters": [
+            "student_id"
+          ],
+          "actual_parameters": [],
+          "error": "Required callable search_student is missing or has an incorrect signature"
+        }
+      ],
+      "input_contract_status": "FAIL",
+      "output_contract_status": "PASS",
+      "errors": [
+        "Missing required entry point: application.py"
+      ]
+    },
+    "static_analysis": [
+      {
+        "tool": "ruff",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--output-format=json",
+          "experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated"
+        ],
+        "returncode": 1,
+        "findings": [
+          {
+            "cell": null,
+            "code": "I001",
+            "end_location": {
+              "column": 26,
+              "row": 3
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated/student_record_manager.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "import json\nimport os\nfrom copy import deepcopy\n\n\n",
+                  "end_location": {
+                    "column": 1,
+                    "row": 5
+                  },
+                  "location": {
+                    "column": 1,
+                    "row": 1
+                  }
+                }
+              ],
+              "message": "Organize imports"
+            },
+            "location": {
+              "column": 1,
+              "row": 1
+            },
+            "message": "Import block is un-sorted or un-formatted",
+            "name": "unsorted-imports",
+            "noqa_row": 1,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+          },
+          {
+            "cell": null,
+            "code": "F841",
+            "end_location": {
+              "column": 12,
+              "row": 64
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated/student_record_manager.py",
+            "fix": {
+              "applicability": "unsafe",
+              "edits": [
+                {
+                  "content": "",
+                  "end_location": {
+                    "column": 15,
+                    "row": 64
+                  },
+                  "location": {
+                    "column": 5,
+                    "row": 64
+                  }
+                }
+              ],
+              "message": "Remove assignment to unused variable `manager`"
+            },
+            "location": {
+              "column": 5,
+              "row": 64
+            },
+            "message": "Local variable `manager` is assigned to but never used",
+            "name": "unused-variable",
+            "noqa_row": 64,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+          }
+        ],
+        "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 26,\n      \"row\": 3\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated/student_record_manager.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"import json\\nimport os\\nfrom copy import deepcopy\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F841\",\n    \"end_location\": {\n      \"column\": 12,\n      \"row\": 64\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated/student_record_manager.py\",\n    \"fix\": {\n      \"applicability\": \"unsafe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 15,\n            \"row\": 64\n          },\n          \"location\": {\n            \"column\": 5,\n            \"row\": 64\n          }\n        }\n      ],\n      \"message\": \"Remove assignment to unused variable `manager`\"\n    },\n    \"location\": {\n      \"column\": 5,\n      \"row\": 64\n    },\n    \"message\": \"Local variable `manager` is assigned to but never used\",\n    \"name\": \"unused-variable\",\n    \"noqa_row\": 64,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-variable\"\n  }\n]",
+        "stderr": ""
+      },
+      {
+        "tool": "bandit",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "bandit",
+          "-q",
+          "-f",
+          "json",
+          "experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated"
+        ],
+        "returncode": 0,
+        "findings": [],
+        "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T07:52:15Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+        "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002/generated), use -r flag to scan contents\n"
+      }
+    ],
+    "mutation_testing": {
+      "status": "unsupported",
+      "mutants_total": 0,
+      "mutants_killed": 0,
+      "mutants_survived": 0,
+      "mutation_score": null,
+      "reason": "Mutation testing requires an explicit adapter"
+    },
+    "raw_output": {}
+  },
+  "repair_attempts": [],
+  "repair_feedback": [],
+  "generation_attempt_records": [],
+  "decision": null,
+  "task_dir": "experiments/diagnostics/phase5_5/TASK-P5-002/B4/run-100/TASK-P5-002"
+}

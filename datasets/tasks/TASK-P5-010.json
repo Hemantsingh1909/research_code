@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-P5-010",
+  "title": "Data Validation and Reporting Utility",
+  "description": "Build a utility that validates records, computes aggregate metrics and emits a deterministic report.",
+  "language": "Python",
+  "complexity": "advanced",
+  "public_interface": [
+    {"name": "validate_records", "kind": "function", "signature": "validate_records(records: list[dict]) -> list[dict]", "description": "Validate and normalize records."},
+    {"name": "summarize", "kind": "function", "signature": "summarize(records: list[dict]) -> dict", "description": "Compute aggregate metrics."},
+    {"name": "render_report", "kind": "function", "signature": "render_report(records: list[dict]) -> str", "description": "Render deterministic report text."}
+  ],
+  "functional_requirements": [
+    {"requirement_id": "REQ-1", "description": "Validate required fields.", "acceptance_criteria": ["Missing required fields are rejected.", "Valid records are normalized."]},
+    {"requirement_id": "REQ-2", "description": "Compute aggregate metrics.", "acceptance_criteria": ["Count, minimum, maximum and average are correct.", "Empty input produces zero metrics."]},
+    {"requirement_id": "REQ-3", "description": "Render a deterministic report.", "acceptance_criteria": ["Field order is fixed.", "Numbers use fixed precision."]}
+  ],
+  "non_functional_requirements": [
+    {"requirement_id": "NFR-1", "description": "Reject invalid numeric values.", "acceptance_criteria": ["NaN and infinite values raise ValidationError."]}
+  ],
+  "edge_cases": [{"name": "Empty dataset", "description": "An empty dataset produces a valid zero summary.", "test_id": "TEST-3"}],
+  "error_handling": [{"condition": "Invalid numeric value", "expected_error": "ValidationError", "message": "NaN and infinity are rejected."}],
+  "acceptance_tests": [
+    {"test_id": "TEST-1", "requirement_ids": ["REQ-1"], "description": "Validate required fields.", "operation": "validate_records", "input": {"records": [{"id": "A", "value": 2}]}, "expected_output": [{"id": "A", "value": 2}]},
+    {"test_id": "TEST-2", "requirement_ids": ["REQ-2"], "description": "Compute metrics.", "operation": "summarize", "input": {"records": [{"value": 2}, {"value": 4}]}, "expected_output": {"count": 2, "minimum": 2, "maximum": 4, "average": 3}},
+    {"test_id": "TEST-3", "requirement_ids": ["REQ-3"], "description": "Render deterministic report.", "operation": "render_report", "input": {"records": []}, "expected_output": "count=0 minimum=0 maximum=0 average=0.00"},
+    {"test_id": "TEST-4", "requirement_ids": ["NFR-1"], "description": "Reject infinite value.", "operation": "validate_records", "input": {"records": [{"id": "A", "value": "Infinity"}]}, "expected_error": "ValidationError"}
+  ],
+  "requirement_test_mapping": {"REQ-1": ["TEST-1"], "REQ-2": ["TEST-2"], "REQ-3": ["TEST-3"], "NFR-1": ["TEST-4"]},
+  "oracle_provenance": {"source": "Hand-authored independent Phase 5 benchmark specification", "independent_of_generation": true, "generated_by_model": false},
+  "adapter": {"adapter_type": "python_callable", "entry_point": "application.py", "operation_map": {"validate_records": "validate_records", "summarize": "summarize", "render_report": "render_report"}}
+}

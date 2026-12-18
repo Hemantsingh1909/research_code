@@ -1,0 +1,152 @@
+{
+  "experiment_id": "TASK-P5-002-B1-RUN-1",
+  "run_id": "RUN-1",
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B1",
+  "generated_source_hashes": {
+    "student_record_manager.py": "41ab4bc5514a4598efe801695c450e57589446d5d57cb5a0f6cdb5c0c3b19794"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "d18e84d9bc05beaaf9996c72043236cc8d811b2a6d269a313d2ec20385ebd5f6",
+  "verification_timestamp": "2026-12-18T03:28:32.404365+00:00",
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "student_id": "S1",
+        "name": "Ada"
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": false,
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "internal_count": 1
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "unsupported",
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated"
+      ],
+      "returncode": 1,
+      "findings": [],
+      "stdout": "F821 Undefined name `json`\n  --> experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated/student_record_manager.py:12:24\n   |\n10 |         try:\n11 |             with open(self.file_path, 'r') as file:\n12 |                 return json.load(file)\n   |                        ^^^^\n13 |         except (FileNotFoundError, json.JSONDecodeError) as e:\n14 |             raise StorageError(f'Error loading students: {e}')\n   |\n\nF821 Undefined name `json`\n  --> experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated/student_record_manager.py:13:36\n   |\n11 |             with open(self.file_path, 'r') as file:\n12 |                 return json.load(file)\n13 |         except (FileNotFoundError, json.JSONDecodeError) as e:\n   |                                    ^^^^\n14 |             raise StorageError(f'Error loading students: {e}')\n   |\n\nF821 Undefined name `json`\n  --> experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated/student_record_manager.py:18:13\n   |\n16 |     def _save_students(self):\n17 |         with open(self.file_path, 'w') as file:\n18 |             json.dump(self.students, file, indent=4)\n   |             ^^^^\n19 |\n20 |     def add_student(self, student_id, name):\n   |\n\nFound 3 errors.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-002/B1/run-1/TASK-P5-002/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Generic mutation policy not yet implemented"
+  },
+  "raw_output": {}
+}

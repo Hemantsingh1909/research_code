@@ -1,0 +1,418 @@
+{
+  "experiment_id": "TASK-P5-001-B5-RUN-3",
+  "run_id": "RUN-3",
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B5",
+  "generated_source_hashes": {
+    "application.py": "613c3abecf05ba19d937fdb14af250357ab3942ebda4fed8c6ffb80c9a45e038",
+    "error_handling.py": "49cb244bdcac2ba1f4ae9a013c782af01f93598db213d137db1800c18bb0a103",
+    "item.py": "ec76599ad4da4d5587701124a56d6888c339d1dbb43d863d2683a5dbae461c9d",
+    "item_repository.py": "63df40e18a8f82de22938ac6452c5942bd493a6bd840d237215dc030f546ec9f",
+    "item_service.py": "91d1102a342ce8f7ac525e17e8e0c00e463559aa5c051442417d3fb9263f08af"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "8ccb6c329e2f973c7a36963c9a217fa0bbaaab985ba9f2fe4a20e1e0c052d0a2",
+  "verification_timestamp": "2026-12-18T03:48:48.601633+00:00",
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Alpha"
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Beta"
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "delete": true,
+        "read": null
+      },
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "REQ-1",
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Interface compliance failed; functional execution was not attempted",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1",
+      "TEST-4"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "failed",
+  "interface_compliance": {
+    "status": "FAIL",
+    "entry_point": "application.py",
+    "entry_point_exists": true,
+    "required_files_exist": true,
+    "required_callables": [
+      {
+        "name": "create",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create is missing or has an incorrect signature"
+      },
+      {
+        "name": "create_delete_read",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create_delete_read is missing or has an incorrect signature"
+      },
+      {
+        "name": "create_invalid",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create_invalid is missing or has an incorrect signature"
+      },
+      {
+        "name": "create_then_read",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create_then_read is missing or has an incorrect signature"
+      },
+      {
+        "name": "create_update_read",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "old_name",
+          "new_name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable create_update_read is missing or has an incorrect signature"
+      },
+      {
+        "name": "delete",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable delete is missing or has an incorrect signature"
+      },
+      {
+        "name": "read",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable read is missing or has an incorrect signature"
+      },
+      {
+        "name": "update",
+        "required_location": "application.py",
+        "exists": false,
+        "signature_matches": false,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [],
+        "error": "Required callable update is missing or has an incorrect signature"
+      }
+    ],
+    "input_contract_status": "FAIL",
+    "output_contract_status": "PASS",
+    "errors": []
+  },
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated"
+      ],
+      "returncode": 1,
+      "findings": [
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 22,
+            "row": 1
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_repository.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from item import Item\n\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 3
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 40,
+            "row": 3
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from error_handling import handle_error\nfrom item import Item\nfrom item_repository import ItemRepository\n\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 5
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "BLE001",
+          "end_location": {
+            "column": 25,
+            "row": 18
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py",
+          "fix": null,
+          "location": {
+            "column": 16,
+            "row": 18
+          },
+          "message": "Do not catch blind exception: `Exception`",
+          "name": "catch-exception-or-base-exception",
+          "noqa_row": 18,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+        },
+        {
+          "cell": null,
+          "code": "BLE001",
+          "end_location": {
+            "column": 25,
+            "row": 25
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py",
+          "fix": null,
+          "location": {
+            "column": 16,
+            "row": 25
+          },
+          "message": "Do not catch blind exception: `Exception`",
+          "name": "catch-exception-or-base-exception",
+          "noqa_row": 25,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+        },
+        {
+          "cell": null,
+          "code": "BLE001",
+          "end_location": {
+            "column": 25,
+            "row": 36
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py",
+          "fix": null,
+          "location": {
+            "column": 16,
+            "row": 36
+          },
+          "message": "Do not catch blind exception: `Exception`",
+          "name": "catch-exception-or-base-exception",
+          "noqa_row": 36,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+        },
+        {
+          "cell": null,
+          "code": "BLE001",
+          "end_location": {
+            "column": 25,
+            "row": 45
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py",
+          "fix": null,
+          "location": {
+            "column": 16,
+            "row": 45
+          },
+          "message": "Do not catch blind exception: `Exception`",
+          "name": "catch-exception-or-base-exception",
+          "noqa_row": 45,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+        }
+      ],
+      "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 22,\n      \"row\": 1\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_repository.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from item import Item\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 40,\n      \"row\": 3\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from error_handling import handle_error\\nfrom item import Item\\nfrom item_repository import ItemRepository\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"BLE001\",\n    \"end_location\": {\n      \"column\": 25,\n      \"row\": 18\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 16,\n      \"row\": 18\n    },\n    \"message\": \"Do not catch blind exception: `Exception`\",\n    \"name\": \"catch-exception-or-base-exception\",\n    \"noqa_row\": 18,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"BLE001\",\n    \"end_location\": {\n      \"column\": 25,\n      \"row\": 25\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 16,\n      \"row\": 25\n    },\n    \"message\": \"Do not catch blind exception: `Exception`\",\n    \"name\": \"catch-exception-or-base-exception\",\n    \"noqa_row\": 25,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"BLE001\",\n    \"end_location\": {\n      \"column\": 25,\n      \"row\": 36\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 16,\n      \"row\": 36\n    },\n    \"message\": \"Do not catch blind exception: `Exception`\",\n    \"name\": \"catch-exception-or-base-exception\",\n    \"noqa_row\": 36,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"BLE001\",\n    \"end_location\": {\n      \"column\": 25,\n      \"row\": 45\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated/item_service.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 16,\n      \"row\": 45\n    },\n    \"message\": \"Do not catch blind exception: `Exception`\",\n    \"name\": \"catch-exception-or-base-exception\",\n    \"noqa_row\": 45,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception\"\n  }\n]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T03:48:48Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-001/B5/run-3/TASK-P5-001/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Mutation testing requires an explicit adapter"
+  },
+  "raw_output": {}
+}

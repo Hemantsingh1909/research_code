@@ -1,0 +1,38 @@
+{
+  "task_id": "TASK-P5-001",
+  "decision": "repair",
+  "acceptance_score": 0.075,
+  "mandatory_gates_passed": false,
+  "reasons": [
+    "No functional test evidence is available.",
+    "Ruff reported code-quality issues.",
+    "Mutation testing evidence is missing.",
+    "Requirement traceability coverage is insufficient.",
+    "Mandatory evidence is missing: NFR-1, REQ-1, REQ-2, REQ-3",
+    "No contextual agent reliability estimates were supplied."
+  ],
+  "failed_gates": [
+    "functional_tests_not_run",
+    "ruff",
+    "mutation_testing_not_run",
+    "traceability",
+    "mandatory_evidence",
+    "agent_reliability_missing"
+  ],
+  "evidence_summary": {
+    "functional_score": 0.0,
+    "mutation_score": null,
+    "static_analysis_score": 0.5,
+    "traceability_score": 0.0,
+    "agent_reliability_score": 0.0,
+    "weights": {
+      "functional": 0.3,
+      "mutation": 0.2,
+      "static_analysis": 0.15,
+      "traceability": 0.15,
+      "agent_reliability": 0.2
+    },
+    "acceptance_score_type": "heuristic_weighted_score",
+    "calibration_note": "Not a calibrated probability."
+  }
+}

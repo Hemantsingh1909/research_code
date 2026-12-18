@@ -1,0 +1,161 @@
+{
+  "experiment_id": "TASK-P5-001-B5-RUN-1",
+  "run_id": "RUN-1",
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B5",
+  "generated_source_hashes": {
+    "concurrent_access_handler.py": "945a684d38fb363b903917de65d08d33706e11019c152b7f39578a303e86855b",
+    "item.py": "c9872bd34892e49c12467fdbfecd4e334884821e89abcb2d7b01d96e3c309446",
+    "item_store.py": "e41cc45b95e34134a9aff9a3c27b63ea4d76667118f5de66538c510aec61a59a",
+    "item_validator.py": "6030b3c72ad44e122d8c17df593fc1dbda093009cf516583d0a5e217598dbedc"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "2d039a97896cb0faa68935615f9fbefb7af2f8992db7f41e710a99d1606430e3",
+  "verification_timestamp": "2026-12-18T03:28:05.715850+00:00",
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "unsupported_tests": 4,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Alpha"
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "item_id": "A1",
+        "name": "Beta"
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "unsupported",
+      "expected": {
+        "delete": true,
+        "read": null
+      },
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "REQ-1",
+        "NFR-1"
+      ],
+      "status": "unsupported",
+      "expected": null,
+      "actual": null,
+      "error": "Task does not define an explicit adapter contract",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.0,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1",
+      "TEST-4"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 0.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [
+    "NFR-1",
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+  ],
+  "verification_status": "unsupported",
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "experiments/raw_results/TASK-P5-001/B5/run-1/TASK-P5-001/generated"
+      ],
+      "returncode": 1,
+      "findings": [],
+      "stdout": "I001 [*] Import block is un-sorted or un-formatted\n --> experiments/raw_results/TASK-P5-001/B5/run-1/TASK-P5-001/generated/concurrent_access_handler.py:1:1\n  |\n1 | import threading\n  | ^^^^^^^^^^^^^^^^\n2 |\n3 | class ConcurrentAccessHandler:\n  |\nhelp: Organize imports\n  |\n2 |\n3 +\n4 | class ConcurrentAccessHandler:\n  |\n\nI001 [*] Import block is un-sorted or un-formatted\n --> experiments/raw_results/TASK-P5-001/B5/run-1/TASK-P5-001/generated/item_store.py:1:1\n  |\n1 | / from item import Item\n2 | | from item_validator import ItemValidator\n3 | | from concurrent_access_handler import ConcurrentAccessHandler\n  | |_____________________________________________________________^\n4 |\n5 |   class ItemStore:\n  |\nhelp: Organize imports\n  |\n1 + from concurrent_access_handler import ConcurrentAccessHandler\n2 | from item import Item\n3 | from item_validator import ItemValidator\n  - from concurrent_access_handler import ConcurrentAccessHandler\n4 |\n5 +\n6 | class ItemStore:\n  |\n\nFound 2 errors.\n[*] 2 fixable with `--fix`.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "experiments/raw_results/TASK-P5-001/B5/run-1/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-001/B5/run-1/TASK-P5-001/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "unsupported",
+    "mutants_total": 0,
+    "mutants_killed": 0,
+    "mutants_survived": 0,
+    "mutation_score": null,
+    "reason": "Generic mutation policy not yet implemented"
+  },
+  "raw_output": {}
+}

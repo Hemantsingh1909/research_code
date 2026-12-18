@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The solution will be implemented as a Python module that manages student records stored in a JSON file. The module will provide functions for configuring storage, adding students, searching for students, deleting students, and listing all students. Error handling will be implemented to manage corrupted storage and invalid JSON. Defensive collections will be exposed to prevent accidental modification of internal state.",
+  "files": [
+    {
+      "path": "student_record_manager.py",
+      "purpose": "Main module for managing student records.",
+      "content": "from storage_handler import StorageHandler\nfrom error_handler import StorageError, JSONDecodeError\n\nclass StudentRecordManager:\n    def __init__(self, storage_path):\n        self.storage_path = storage_path\n        self.storage_handler = StorageHandler(storage_path)\n\n    def configure_storage(self, path):\n        self.storage_path = path\n        self.storage_handler = StorageHandler(path)\n\n    def add_student(self, student_id, name):\n        if not self.storage_handler.is_valid_id(student_id):\n            raise ValueError('Invalid student ID')\n        if not self.storage_handler.is_valid_name(name):\n            raise ValueError('Invalid student name')\n        if self.storage_handler.exists(student_id):\n            return False\n        self.storage_handler.add_record(student_id, name)\n        return True\n\n    def search_student(self, student_id):\n        return self.storage_handler.get_record(student_id)\n\n    def delete_student(self, student_id):\n        return self.storage_handler.delete_record(student_id)\n\n    def list_students(self):\n        return self.storage_handler.list_records()\n\n# Public interface\nconfigure_storage = StudentRecordManager.configure_storage\nadd_student = StudentRecordManager.add_student\nsearch_student = StudentRecordManager.search_student\ndelete_student = StudentRecordManager.delete_student\nlist_students = StudentRecordManager.list_students"
+    },
+    {
+      "path": "storage_handler.py",
+      "purpose": "Handles reading and writing student records to a JSON file.",
+      "content": "import json\nimport os\nfrom error_handler import StorageError, JSONDecodeError\n\nclass StorageHandler:\n    def __init__(self, storage_path):\n        self.storage_path = storage_path\n\n    def is_valid_id(self, student_id):\n        return isinstance(student_id, str)\n\n    def is_valid_name(self, name):\n        return isinstance(name, str)\n\n    def exists(self, student_id):\n        records = self.read_records()\n        return student_id in records\n\n    def add_record(self, student_id, name):\n        records = self.read_records()\n        records[student_id] = name\n        self.write_records(records)\n\n    def get_record(self, student_id):\n        records = self.read_records()\n        return records.get(student_id)\n\n    def delete_record(self, student_id):\n        records = self.read_records()\n        if student_id in records:\n            del records[student_id]\n            self.write_records(records)\n            return True\n        return False\n\n    def list_records(self):\n        return list(self.read_records().values())\n\n    def read_records(self):\n        try:\n            with open(self.storage_path, 'r') as f:\n                return json.load(f)\n        except FileNotFoundError:\n            return {}\n        except JSONDecodeError as e:\n            raise StorageError('Invalid JSON in storage file') from e\n\n    def write_records(self, records):\n        with open(self.storage_path, 'w') as f:\n            json.dump(records, f, indent=4)\n\n# Error handling\nclass StorageError(Exception):\n    pass\n\nclass JSONDecodeError(Exception):\n    pass"
+    },
+    {
+      "path": "error_handler.py",
+      "purpose": "Handles errors related to storage and JSON processing.",
+      "content": "class StorageError(Exception):\n    pass\n\nclass JSONDecodeError(Exception):\n    pass"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

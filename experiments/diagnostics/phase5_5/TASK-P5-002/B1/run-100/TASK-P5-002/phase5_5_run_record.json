@@ -1,0 +1,704 @@
+{
+  "task_id": "TASK-P5-002",
+  "baseline_id": "B1",
+  "run_number": 100,
+  "experiment_id": "P5_5_TASK-P5-002_B1_RUN_100",
+  "model": "qwen2.5-coder:7b",
+  "generation_status": "success",
+  "generation_error": null,
+  "generation_latency_seconds": [
+    76.665
+  ],
+  "total_execution_time_seconds": 76.93639899999835,
+  "interface_compliance": "FAIL",
+  "entry_point_exists": true,
+  "required_callable_compliance": [
+    {
+      "name": "add_student",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "configure_storage",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "delete_student",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "list_students",
+      "exists": true,
+      "signature_matches": true
+    },
+    {
+      "name": "search_student",
+      "exists": true,
+      "signature_matches": false
+    }
+  ],
+  "verification": {
+    "experiment_id": "P5_5_TASK-P5-002_B1_RUN_100",
+    "run_id": "RUN-100",
+    "task_id": "TASK-P5-002",
+    "baseline_id": "B1",
+    "generated_source_hashes": {
+      "application.py": "1b07fd36e15ec709944087e7593070799b966b211e891e189092b0e3834012c8"
+    },
+    "oracle_version": "1.0",
+    "oracle_sha256": "1a0961c024ae18948e95d13c5953619487cfc362b418a39ed85a1d7613be5865",
+    "verification_timestamp": "2026-12-18T07:34:12.333627+00:00",
+    "verification_duration_seconds": 0.009597166994353756,
+    "python_version": "3.14.0",
+    "docker_image": "python:3.11-slim",
+    "docker_digest": null,
+    "total_tests": 4,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "unsupported_tests": 4,
+    "infrastructure_errors": 0,
+    "test_results": [
+      {
+        "test_id": "TEST-1",
+        "requirement_ids": [
+          "REQ-1"
+        ],
+        "status": "unsupported",
+        "expected": {
+          "student_id": "S1",
+          "name": "Ada"
+        },
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-2",
+        "requirement_ids": [
+          "REQ-2"
+        ],
+        "status": "unsupported",
+        "expected": false,
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-3",
+        "requirement_ids": [
+          "REQ-3"
+        ],
+        "status": "unsupported",
+        "expected": null,
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      },
+      {
+        "test_id": "TEST-4",
+        "requirement_ids": [
+          "NFR-1"
+        ],
+        "status": "unsupported",
+        "expected": [
+          {
+            "student_id": "S1",
+            "name": "Ada"
+          }
+        ],
+        "actual": null,
+        "error": "Interface compliance failed; functional execution was not attempted",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "execution_time_seconds": 0.0,
+        "timeout": false
+      }
+    ],
+    "requirement_to_test_mapping": {
+      "REQ-1": [
+        "TEST-1"
+      ],
+      "REQ-2": [
+        "TEST-2"
+      ],
+      "REQ-3": [
+        "TEST-3"
+      ],
+      "NFR-1": [
+        "TEST-4"
+      ]
+    },
+    "requirement_coverage": 0.0,
+    "requirement_satisfaction": 0.0,
+    "requirements_without_test_evidence": [
+      "NFR-1",
+      "REQ-1",
+      "REQ-2",
+      "REQ-3"
+    ],
+    "verification_status": "failed",
+    "interface_compliance": {
+      "status": "FAIL",
+      "entry_point": "application.py",
+      "entry_point_exists": true,
+      "required_files_exist": true,
+      "required_callables": [
+        {
+          "name": "add_student",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "student_id",
+            "name"
+          ],
+          "actual_parameters": [
+            "student_id",
+            "name"
+          ],
+          "error": null
+        },
+        {
+          "name": "configure_storage",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "path"
+          ],
+          "actual_parameters": [
+            "path"
+          ],
+          "error": null
+        },
+        {
+          "name": "delete_student",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [
+            "student_id"
+          ],
+          "actual_parameters": [
+            "student_id"
+          ],
+          "error": null
+        },
+        {
+          "name": "list_students",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": true,
+          "expected_parameters": [],
+          "actual_parameters": [],
+          "error": null
+        },
+        {
+          "name": "search_student",
+          "required_location": "application.py",
+          "exists": true,
+          "signature_matches": false,
+          "expected_parameters": [
+            "student_id"
+          ],
+          "actual_parameters": [
+            "student_id"
+          ],
+          "error": "Required callable search_student is missing or has an incorrect signature"
+        }
+      ],
+      "input_contract_status": "FAIL",
+      "output_contract_status": "PASS",
+      "errors": []
+    },
+    "static_analysis": [
+      {
+        "tool": "ruff",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--output-format=json",
+          "experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated"
+        ],
+        "returncode": 1,
+        "findings": [
+          {
+            "cell": null,
+            "code": "I001",
+            "end_location": {
+              "column": 40,
+              "row": 2
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "import json\nfrom typing import Dict, List, Optional\n\n\n",
+                  "end_location": {
+                    "column": 1,
+                    "row": 4
+                  },
+                  "location": {
+                    "column": 1,
+                    "row": 1
+                  }
+                }
+              ],
+              "message": "Organize imports"
+            },
+            "location": {
+              "column": 1,
+              "row": 1
+            },
+            "message": "Import block is un-sorted or un-formatted",
+            "name": "unsorted-imports",
+            "noqa_row": 1,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+          },
+          {
+            "cell": null,
+            "code": "UP035",
+            "end_location": {
+              "column": 40,
+              "row": 2
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": null,
+            "location": {
+              "column": 1,
+              "row": 2
+            },
+            "message": "`typing.Dict` is deprecated, use `dict` instead",
+            "name": "deprecated-import",
+            "noqa_row": 2,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+          },
+          {
+            "cell": null,
+            "code": "UP035",
+            "end_location": {
+              "column": 40,
+              "row": 2
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": null,
+            "location": {
+              "column": 1,
+              "row": 2
+            },
+            "message": "`typing.List` is deprecated, use `list` instead",
+            "name": "deprecated-import",
+            "noqa_row": 2,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 28,
+              "row": 10
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 28,
+                    "row": 10
+                  },
+                  "location": {
+                    "column": 24,
+                    "row": 10
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 24,
+              "row": 10
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 10,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 38,
+              "row": 10
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 38,
+                    "row": 10
+                  },
+                  "location": {
+                    "column": 34,
+                    "row": 10
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 34,
+              "row": 10
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 10,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP045",
+            "end_location": {
+              "column": 74,
+              "row": 35
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "Dict[str, str] | None",
+                  "end_location": {
+                    "column": 74,
+                    "row": 35
+                  },
+                  "location": {
+                    "column": 50,
+                    "row": 35
+                  }
+                }
+              ],
+              "message": "Convert to `X | None`"
+            },
+            "location": {
+              "column": 50,
+              "row": 35
+            },
+            "message": "Use `X | None` for type annotations",
+            "name": "non-pep604-annotation-optional",
+            "noqa_row": 35,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 63,
+              "row": 35
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 63,
+                    "row": 35
+                  },
+                  "location": {
+                    "column": 59,
+                    "row": 35
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 59,
+              "row": 35
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 35,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 36,
+              "row": 45
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "list",
+                  "end_location": {
+                    "column": 36,
+                    "row": 45
+                  },
+                  "location": {
+                    "column": 32,
+                    "row": 45
+                  }
+                }
+              ],
+              "message": "Replace with `list`"
+            },
+            "location": {
+              "column": 32,
+              "row": 45
+            },
+            "message": "Use `list` instead of `List` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 45,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 41,
+              "row": 45
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 41,
+                    "row": 45
+                  },
+                  "location": {
+                    "column": 37,
+                    "row": 45
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 37,
+              "row": 45
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 45,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP045",
+            "end_location": {
+              "column": 64,
+              "row": 57
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "Dict[str, str] | None",
+                  "end_location": {
+                    "column": 64,
+                    "row": 57
+                  },
+                  "location": {
+                    "column": 40,
+                    "row": 57
+                  }
+                }
+              ],
+              "message": "Convert to `X | None`"
+            },
+            "location": {
+              "column": 40,
+              "row": 57
+            },
+            "message": "Use `X | None` for type annotations",
+            "name": "non-pep604-annotation-optional",
+            "noqa_row": 57,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 53,
+              "row": 57
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 53,
+                    "row": 57
+                  },
+                  "location": {
+                    "column": 49,
+                    "row": 57
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 49,
+              "row": 57
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 57,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 28,
+              "row": 63
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "list",
+                  "end_location": {
+                    "column": 28,
+                    "row": 63
+                  },
+                  "location": {
+                    "column": 24,
+                    "row": 63
+                  }
+                }
+              ],
+              "message": "Replace with `list`"
+            },
+            "location": {
+              "column": 24,
+              "row": 63
+            },
+            "message": "Use `list` instead of `List` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 63,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          },
+          {
+            "cell": null,
+            "code": "UP006",
+            "end_location": {
+              "column": 33,
+              "row": 63
+            },
+            "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py",
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "content": "dict",
+                  "end_location": {
+                    "column": 33,
+                    "row": 63
+                  },
+                  "location": {
+                    "column": 29,
+                    "row": 63
+                  }
+                }
+              ],
+              "message": "Replace with `dict`"
+            },
+            "location": {
+              "column": 29,
+              "row": 63
+            },
+            "message": "Use `dict` instead of `Dict` for type annotation",
+            "name": "non-pep585-annotation",
+            "noqa_row": 63,
+            "severity": "error",
+            "url": "https://docs.astral.sh/ruff/rules/non-pep585-annotation"
+          }
+        ],
+        "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 40,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"import json\\nfrom typing import Dict, List, Optional\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 40,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.Dict` is deprecated, use `dict` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 40,\n      \"row\": 2\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.List` is deprecated, use `list` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 28,\n      \"row\": 10\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 28,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 24,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 24,\n      \"row\": 10\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 38,\n      \"row\": 10\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 38,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 34,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 34,\n      \"row\": 10\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 74,\n      \"row\": 35\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Dict[str, str] | None\",\n          \"end_location\": {\n            \"column\": 74,\n            \"row\": 35\n          },\n          \"location\": {\n            \"column\": 50,\n            \"row\": 35\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 50,\n      \"row\": 35\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 35,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 63,\n      \"row\": 35\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 63,\n            \"row\": 35\n          },\n          \"location\": {\n            \"column\": 59,\n            \"row\": 35\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 59,\n      \"row\": 35\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 35,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 36,\n      \"row\": 45\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 36,\n            \"row\": 45\n          },\n          \"location\": {\n            \"column\": 32,\n            \"row\": 45\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 32,\n      \"row\": 45\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 45,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 41,\n      \"row\": 45\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 41,\n            \"row\": 45\n          },\n          \"location\": {\n            \"column\": 37,\n            \"row\": 45\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 37,\n      \"row\": 45\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 45,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 64,\n      \"row\": 57\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Dict[str, str] | None\",\n          \"end_location\": {\n            \"column\": 64,\n            \"row\": 57\n          },\n          \"location\": {\n            \"column\": 40,\n            \"row\": 57\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 40,\n      \"row\": 57\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 57,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 53,\n      \"row\": 57\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 53,\n            \"row\": 57\n          },\n          \"location\": {\n            \"column\": 49,\n            \"row\": 57\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 49,\n      \"row\": 57\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 57,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 28,\n      \"row\": 63\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 28,\n            \"row\": 63\n          },\n          \"location\": {\n            \"column\": 24,\n            \"row\": 63\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 24,\n      \"row\": 63\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 63,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 33,\n      \"row\": 63\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 33,\n            \"row\": 63\n          },\n          \"location\": {\n            \"column\": 29,\n            \"row\": 63\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 29,\n      \"row\": 63\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 63,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  }\n]",
+        "stderr": ""
+      },
+      {
+        "tool": "bandit",
+        "version": null,
+        "command": [
+          "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+          "-m",
+          "bandit",
+          "-q",
+          "-f",
+          "json",
+          "experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated"
+        ],
+        "returncode": 0,
+        "findings": [],
+        "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T07:34:12Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+        "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002/generated), use -r flag to scan contents\n"
+      }
+    ],
+    "mutation_testing": {
+      "status": "unsupported",
+      "mutants_total": 0,
+      "mutants_killed": 0,
+      "mutants_survived": 0,
+      "mutation_score": null,
+      "reason": "Mutation testing requires an explicit adapter"
+    },
+    "raw_output": {}
+  },
+  "repair_attempts": [],
+  "repair_feedback": [],
+  "generation_attempt_records": [],
+  "decision": null,
+  "task_dir": "experiments/diagnostics/phase5_5/TASK-P5-002/B1/run-100/TASK-P5-002"
+}

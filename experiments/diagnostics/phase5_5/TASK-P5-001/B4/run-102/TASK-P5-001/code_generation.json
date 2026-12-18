@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The solution will be implemented as a Python application with a focus on in-memory storage and deterministic behavior. The application will include a data model for items, a service layer to handle business logic, and a controller layer to expose the public interface.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the application, exposing the public interface for item operations.",
+      "content": "from item_service import ItemService\n\nitem_service = ItemService()\n\ndef create(item_id: str, name: str) -> dict:\n    return item_service.create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return item_service.read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return item_service.update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return item_service.delete(item_id)"
+    },
+    {
+      "path": "item_model.py",
+      "purpose": "Defines the data model for items.",
+      "content": "class Item:\n    def __init__(self, item_id: str, name: str):\n        self.item_id = item_id\n        self.name = name"
+    },
+    {
+      "path": "item_service.py",
+      "purpose": "Handles business logic for item operations.",
+      "content": "from item_model import Item\nfrom typing import Dict, Optional\n\nclass ItemService:\n    def __init__(self):\n        self.items: Dict[str, Item] = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id in self.items:\n            raise ValueError('Duplicate item ID')\n        item = Item(item_id, name)\n        self.items[item_id] = item\n        return {'item_id': item_id, 'name': name}\n\n    def read(self, item_id: str) -> Optional[dict]:\n        item = self.items.get(item_id)\n        if item:\n            return {'item_id': item.item_id, 'name': item.name}\n        return None\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id not in self.items:\n            return False\n        self.items[item_id].name = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id in self.items:\n            del self.items[item_id]\n            return True\n        return False"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

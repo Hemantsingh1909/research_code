@@ -1,0 +1,185 @@
+{
+  "experiment_id": "TASK-P5-001-B5-RUN-2",
+  "run_id": "RUN-2",
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B5",
+  "generated_source_hashes": {
+    "item_manager.py": "6330ba2a8396a90b7222bbe05885cd2aafc16c5b3d31f79f4248a931dc292065"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "8ccb6c329e2f973c7a36963c9a217fa0bbaaab985ba9f2fe4a20e1e0c052d0a2",
+  "verification_timestamp": "2026-12-18T03:38:28.211836+00:00",
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 0,
+  "failed_tests": 4,
+  "skipped_tests": 0,
+  "unsupported_tests": 0,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "failed",
+      "expected": {
+        "item_id": "A1",
+        "name": "Alpha"
+      },
+      "actual": null,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.345709542001714,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "failed",
+      "expected": {
+        "item_id": "A1",
+        "name": "Beta"
+      },
+      "actual": null,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.2804409590025898,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "failed",
+      "expected": {
+        "delete": true,
+        "read": null
+      },
+      "actual": null,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.2328977919969475,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "REQ-1",
+        "NFR-1"
+      ],
+      "status": "failed",
+      "expected": "ValueError",
+      "actual": null,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.21213683299720287,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1",
+      "TEST-4"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 1.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [],
+  "verification_status": "failed",
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/raw_results/TASK-P5-001/B5/run-2/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/raw_results/TASK-P5-001/B5/run-2/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T03:38:28Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/raw_results/TASK-P5-001/B5/run-2/TASK-P5-001/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "completed",
+    "mutants_total": 4,
+    "mutants_killed": 4,
+    "mutants_survived": 0,
+    "mutation_score": 1.0,
+    "reason": null
+  },
+  "raw_output": {
+    "TEST-1": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-2": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-3": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-4": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/workspace/application.py'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    }
+  }
+}

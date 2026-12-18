@@ -1,0 +1,346 @@
+{
+  "experiment_id": "P5_5_TASK-P5-001_B3_RUN_100",
+  "run_id": "RUN-100",
+  "task_id": "TASK-P5-001",
+  "baseline_id": "B3",
+  "generated_source_hashes": {
+    "application.py": "a1eba069b27c230743136bdbe82324a9b3604834d7be5150db63970b725c1ef0",
+    "item_store.py": "eb19d2accce226189666d45513a6b19872600c39fb312f398759be1f91c906d7"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "c284252ff67f276089a8702902efd224298ab37c39c93c46b58d0680fb4dc3dd",
+  "verification_timestamp": "2026-12-18T07:13:02.623527+00:00",
+  "verification_duration_seconds": 2.275085208006203,
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 5,
+  "passed_tests": 0,
+  "failed_tests": 5,
+  "skipped_tests": 0,
+  "unsupported_tests": 0,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "failed",
+      "expected": {
+        "item_id": "A1",
+        "name": "Alpha"
+      },
+      "actual": null,
+      "error": "ModuleNotFoundError: No module named 'item_store'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.40707795799244195,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "failed",
+      "expected": {
+        "item_id": "A1",
+        "name": "Beta"
+      },
+      "actual": null,
+      "error": "ModuleNotFoundError: No module named 'item_store'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.2770329170016339,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "failed",
+      "expected": {
+        "delete": true,
+        "read": null
+      },
+      "actual": null,
+      "error": "ModuleNotFoundError: No module named 'item_store'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.34683362499345094,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "NFR-1"
+      ],
+      "status": "failed",
+      "expected": "ValueError",
+      "actual": null,
+      "error": "ModuleNotFoundError: No module named 'item_store'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.5388362919911742,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-5",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "failed",
+      "expected": "ValueError",
+      "actual": null,
+      "error": "ModuleNotFoundError: No module named 'item_store'",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.6998034159914823,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1",
+      "TEST-5"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 1.0,
+  "requirement_satisfaction": 0.0,
+  "requirements_without_test_evidence": [],
+  "verification_status": "failed",
+  "interface_compliance": {
+    "status": "PASS",
+    "entry_point": "application.py",
+    "entry_point_exists": true,
+    "required_files_exist": true,
+    "required_callables": [
+      {
+        "name": "create",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "name"
+        ],
+        "error": null
+      },
+      {
+        "name": "delete",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [
+          "item_id"
+        ],
+        "error": null
+      },
+      {
+        "name": "read",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id"
+        ],
+        "actual_parameters": [
+          "item_id"
+        ],
+        "error": null
+      },
+      {
+        "name": "update",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "item_id",
+          "name"
+        ],
+        "actual_parameters": [
+          "item_id",
+          "name"
+        ],
+        "error": null
+      }
+    ],
+    "input_contract_status": "PASS",
+    "output_contract_status": "PASS",
+    "errors": []
+  },
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated"
+      ],
+      "returncode": 1,
+      "findings": [
+        {
+          "cell": null,
+          "code": "I001",
+          "end_location": {
+            "column": 52,
+            "row": 1
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated/application.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "from item_store import create, delete, read, update\n\n",
+                "end_location": {
+                  "column": 1,
+                  "row": 3
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                }
+              }
+            ],
+            "message": "Organize imports"
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          },
+          "message": "Import block is un-sorted or un-formatted",
+          "name": "unsorted-imports",
+          "noqa_row": 1,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+        },
+        {
+          "cell": null,
+          "code": "RUF022",
+          "end_location": {
+            "column": 49,
+            "row": 3
+          },
+          "filename": "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated/application.py",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "content": "['create', 'delete', 'read', 'update']",
+                "end_location": {
+                  "column": 49,
+                  "row": 3
+                },
+                "location": {
+                  "column": 11,
+                  "row": 3
+                }
+              }
+            ],
+            "message": "Apply an isort-style sorting to `__all__`"
+          },
+          "location": {
+            "column": 11,
+            "row": 3
+          },
+          "message": "`__all__` is not sorted",
+          "name": "unsorted-dunder-all",
+          "noqa_row": 3,
+          "severity": "error",
+          "url": "https://docs.astral.sh/ruff/rules/unsorted-dunder-all"
+        }
+      ],
+      "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 52,\n      \"row\": 1\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from item_store import create, delete, read, update\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"RUF022\",\n    \"end_location\": {\n      \"column\": 49,\n      \"row\": 3\n    },\n    \"filename\": \"/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated/application.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"['create', 'delete', 'read', 'update']\",\n          \"end_location\": {\n            \"column\": 49,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 11,\n            \"row\": 3\n          }\n        }\n      ],\n      \"message\": \"Apply an isort-style sorting to `__all__`\"\n    },\n    \"location\": {\n      \"column\": 11,\n      \"row\": 3\n    },\n    \"message\": \"`__all__` is not sorted\",\n    \"name\": \"unsorted-dunder-all\",\n    \"noqa_row\": 3,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-dunder-all\"\n  }\n]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T07:13:02Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-001/B3/run-100/TASK-P5-001/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "completed",
+    "mutants_total": 3,
+    "mutants_killed": 3,
+    "mutants_survived": 0,
+    "mutation_score": 1.0,
+    "reason": null
+  },
+  "raw_output": {
+    "TEST-1": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'item_store'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-2": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'item_store'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-3": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'item_store'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-4": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'item_store'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-5": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ModuleNotFoundError: No module named 'item_store'\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    }
+  }
+}

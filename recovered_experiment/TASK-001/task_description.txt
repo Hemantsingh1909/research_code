@@ -1,0 +1,1 @@
+Build a command-line student record manager. It must add, list, search and delete students. Validate unique student IDs and persist records in a local JSON file.

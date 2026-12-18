@@ -1,0 +1,14 @@
+{
+  "experiment_id": "P5_5_TASK-P5-003_B5_RUN_102",
+  "total_jsonl_records_processed": 5,
+  "records_processed": 5,
+  "verified_outcomes_found": 0,
+  "accepted_evidence_records": 0,
+  "rejected_evidence_records": 0,
+  "duplicate_evidence_records": 0,
+  "malformed_json_records": 0,
+  "per_agent_reliability": {},
+  "per_context_reliability": {},
+  "evidence_ids_used": [],
+  "rejection_details": []
+}

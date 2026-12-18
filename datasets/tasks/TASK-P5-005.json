@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-P5-005",
+  "title": "Expense Tracker",
+  "description": "Build an expense tracker that records dated expenses, validates amounts and summarizes totals by category.",
+  "language": "Python",
+  "complexity": "intermediate",
+  "public_interface": [
+    {"name": "add_expense", "kind": "function", "signature": "add_expense(date: str, category: str, amount: str) -> str", "description": "Add an expense and return its ID."},
+    {"name": "total_by_category", "kind": "function", "signature": "total_by_category(category: str) -> str", "description": "Sum expenses in a category."},
+    {"name": "monthly_total", "kind": "function", "signature": "monthly_total(year: int, month: int) -> str", "description": "Sum expenses for a month."}
+  ],
+  "functional_requirements": [
+    {"requirement_id": "REQ-1", "description": "Record valid expenses.", "acceptance_criteria": ["A valid expense receives a unique ID.", "The expense is included in summaries."]},
+    {"requirement_id": "REQ-2", "description": "Calculate category totals.", "acceptance_criteria": ["Only matching categories are included.", "Totals use exact decimal arithmetic."]},
+    {"requirement_id": "REQ-3", "description": "Calculate monthly totals.", "acceptance_criteria": ["Only matching year and month are included.", "Invalid month values are rejected."]}
+  ],
+  "non_functional_requirements": [
+    {"requirement_id": "NFR-1", "description": "Reject invalid amounts.", "acceptance_criteria": ["Negative and zero amounts raise ValueError."]}
+  ],
+  "edge_cases": [{"name": "Decimal precision", "description": "Currency sums must avoid binary float drift.", "test_id": "TEST-2"}],
+  "error_handling": [{"condition": "Invalid date", "expected_error": "ValueError", "message": "The date must be ISO-8601 YYYY-MM-DD."}],
+  "acceptance_tests": [
+    {"test_id": "TEST-1", "requirement_ids": ["REQ-1"], "description": "Add and retrieve an expense.", "operation": "add_and_total", "operation_sequence": [{"callable_name": "add_expense", "input": {"date": "2026-01-01", "category": "food", "amount": "12.50"}}, {"callable_name": "total_by_category", "input": {"category": "food"}}], "expected_output": "12.50"},
+    {"test_id": "TEST-2", "requirement_ids": ["REQ-2"], "description": "Sum exact currency values.", "operation": "category_total", "operation_sequence": [{"callable_name": "add_expense", "input": {"date": "2026-01-01", "category": "food", "amount": "0.10"}}, {"callable_name": "add_expense", "input": {"date": "2026-01-02", "category": "food", "amount": "0.20"}}, {"callable_name": "total_by_category", "input": {"category": "food"}}], "expected_output": "0.30"},
+    {"test_id": "TEST-3", "requirement_ids": ["REQ-3"], "description": "Monthly total.", "operation": "monthly_total", "operation_sequence": [{"callable_name": "add_expense", "input": {"date": "2026-01-01", "category": "other", "amount": "5.00"}}, {"callable_name": "add_expense", "input": {"date": "2026-02-01", "category": "other", "amount": "7.00"}}, {"callable_name": "monthly_total", "input": {"year": 2026, "month": 1}}], "expected_output": "5.00"},
+    {"test_id": "TEST-4", "requirement_ids": ["NFR-1"], "description": "Reject zero amount.", "operation": "add_expense", "input": {"date": "2026-01-01", "category": "food", "amount": "0"}, "expected_error": "ValueError"}
+  ],
+  "requirement_test_mapping": {"REQ-1": ["TEST-1"], "REQ-2": ["TEST-2"], "REQ-3": ["TEST-3"], "NFR-1": ["TEST-4"]},
+  "oracle_provenance": {"source": "Hand-authored independent Phase 5 benchmark specification", "independent_of_generation": true, "generated_by_model": false},
+  "adapter": {"adapter_type": "python_callable", "entry_point": "application.py", "operation_map": {"add_expense": "add_expense"}}
+}

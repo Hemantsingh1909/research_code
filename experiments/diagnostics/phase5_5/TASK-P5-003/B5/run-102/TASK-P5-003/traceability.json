@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "id": "REQ-1",
+      "node_type": "requirement",
+      "description": "Maintain a unique catalog."
+    },
+    {
+      "id": "REQ-2",
+      "node_type": "requirement",
+      "description": "Borrow available books."
+    },
+    {
+      "id": "REQ-3",
+      "node_type": "requirement",
+      "description": "Return borrowed books."
+    },
+    {
+      "id": "NFR-1",
+      "node_type": "requirement",
+      "description": "Use explicit validation."
+    },
+    {
+      "id": "EVIDENCE-TEST-1",
+      "node_type": "evidence",
+      "outcome": "unsupported",
+      "evidence_type": "acceptance_test"
+    },
+    {
+      "id": "EVIDENCE-TEST-2",
+      "node_type": "evidence",
+      "outcome": "unsupported",
+      "evidence_type": "acceptance_test"
+    },
+    {
+      "id": "EVIDENCE-TEST-3",
+      "node_type": "evidence",
+      "outcome": "unsupported",
+      "evidence_type": "acceptance_test"
+    },
+    {
+      "id": "EVIDENCE-TEST-4",
+      "node_type": "evidence",
+      "outcome": "unsupported",
+      "evidence_type": "acceptance_test"
+    }
+  ],
+  "edges": [
+    {
+      "source": "REQ-1",
+      "target": "EVIDENCE-TEST-1",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-2",
+      "target": "EVIDENCE-TEST-2",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-3",
+      "target": "EVIDENCE-TEST-3",
+      "relation": "verified_by"
+    },
+    {
+      "source": "NFR-1",
+      "target": "EVIDENCE-TEST-4",
+      "relation": "verified_by"
+    }
+  ]
+}

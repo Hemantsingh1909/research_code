@@ -1,0 +1,17 @@
+{
+  "implementation_summary": "The solution will be implemented as a Python module with a single class `ItemManager` that encapsulates the CRUD operations. The class will use a dictionary to store items in memory. Error handling will be done using Python's built-in `ValueError` for invalid input. The design will include a set of unit tests to validate the functionality.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file for the application.",
+      "content": "from item_manager import ItemManager\n\nitem_manager = ItemManager()\n\n__all__ = ['create', 'read', 'update', 'delete']\n\ndef create(item_id: str, name: str) -> dict:\n    return item_manager.create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return item_manager.read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return item_manager.update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return item_manager.delete(item_id)"
+    },
+    {
+      "path": "item_manager.py",
+      "purpose": "Module that encapsulates the CRUD operations for items.",
+      "content": "class ItemManager:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id in self.items:\n            raise ValueError('Duplicate item ID')\n        self.items[item_id] = {'item_id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Item ID and name cannot be empty')\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id in self.items:\n            del self.items[item_id]\n            return True\n        return False"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

@@ -1,0 +1,187 @@
+{
+  "nodes": [
+    {
+      "id": "REQ-001",
+      "node_type": "requirement",
+      "description": "The system must allow adding a new student record."
+    },
+    {
+      "id": "REQ-002",
+      "node_type": "requirement",
+      "description": "The system must allow listing all student records."
+    },
+    {
+      "id": "REQ-003",
+      "node_type": "requirement",
+      "description": "The system must allow searching for a student record by student ID."
+    },
+    {
+      "id": "REQ-004",
+      "node_type": "requirement",
+      "description": "The system must allow deleting a student record."
+    },
+    {
+      "id": "REQ-005",
+      "node_type": "requirement",
+      "description": "The system must validate the uniqueness of student IDs."
+    },
+    {
+      "id": "REQ-006",
+      "node_type": "requirement",
+      "description": "The system must persist student records in a local JSON file."
+    },
+    {
+      "id": "ARTIFACT-CODE-001",
+      "node_type": "artifact",
+      "path": "generated source file"
+    },
+    {
+      "id": "EVIDENCE-test_add_and_persist",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_corrupt_json_handled",
+      "node_type": "evidence",
+      "outcome": "fail",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_delete_existing",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_delete_missing_must_not_report_success",
+      "node_type": "evidence",
+      "outcome": "fail",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_duplicate_id_rejected",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_empty_id_rejected",
+      "node_type": "evidence",
+      "outcome": "fail",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_empty_name_rejected",
+      "node_type": "evidence",
+      "outcome": "fail",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_list_does_not_expose_internal_collection",
+      "node_type": "evidence",
+      "outcome": "fail",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_list_records",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_search_existing",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    },
+    {
+      "id": "EVIDENCE-test_search_missing",
+      "node_type": "evidence",
+      "outcome": "pass",
+      "evidence_type": "functional_test"
+    }
+  ],
+  "edges": [
+    {
+      "source": "REQ-001",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-001",
+      "target": "EVIDENCE-test_add_and_persist",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-001",
+      "target": "EVIDENCE-test_duplicate_id_rejected",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-002",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-002",
+      "target": "EVIDENCE-test_list_records",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-003",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-003",
+      "target": "EVIDENCE-test_search_existing",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-003",
+      "target": "EVIDENCE-test_search_missing",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-004",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-004",
+      "target": "EVIDENCE-test_delete_existing",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-004",
+      "target": "EVIDENCE-test_delete_missing_must_not_report_success",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-005",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-005",
+      "target": "EVIDENCE-test_duplicate_id_rejected",
+      "relation": "verified_by"
+    },
+    {
+      "source": "REQ-006",
+      "target": "ARTIFACT-CODE-001",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "REQ-006",
+      "target": "EVIDENCE-test_add_and_persist",
+      "relation": "verified_by"
+    }
+  ],
+  "requirement_count": 6,
+  "requirements_with_test_evidence": 6,
+  "requirements_without_test_evidence": [],
+  "requirement_test_evidence_coverage": 1.0,
+  "note": "Test-to-requirement links are an explicit hand-authored mapping for TASK-001 and require review for each new task."
+}

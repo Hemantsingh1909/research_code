@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided benchmark task requires the implementation of a basic CRUD (Create, Read, Update, Delete) application for named items with unique string identifiers. The application must handle various requirements and edge cases, including input validation, duplicate ID handling, and functional and non-functional requirements. The entry-point file is `application.py`, and it must contain the required module-level callable functions: `create`, `read`, `update`, and `delete`. The implementation must ensure that the application behaves as specified in the acceptance tests and error handling requirements.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file for the CRUD application.",
+      "content": "```python\n# application.py\n\nclass ItemStore:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Empty item ID or name')\n        if item_id in self.items:\n            raise ValueError('Duplicate item ID')\n        self.items[item_id] = {'id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Empty item ID or name')\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id not in self.items:\n            return False\n        del self.items[item_id]\n        return True\n\n# Entry-point functions\n\ndef create(item_id: str, name: str) -> dict:\n    return ItemStore().create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return ItemStore().read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return ItemStore().update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return ItemStore().delete(item_id)\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

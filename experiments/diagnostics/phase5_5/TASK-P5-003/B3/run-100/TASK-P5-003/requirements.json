@@ -1,0 +1,80 @@
+{
+  "task_summary": "Implement a library management system with functions to add books, borrow and return them, and report availability.",
+  "scope_in": [
+    "Library catalog management",
+    "Book borrowing and returning",
+    "Availability reporting"
+  ],
+  "scope_out": [
+    "User interface design",
+    "Integration with other systems"
+  ],
+  "ambiguities": [],
+  "assumptions": [
+    "ISBN is a unique identifier for each book.",
+    "A book can only be borrowed if it is available.",
+    "A book can only be returned if it is currently borrowed."
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-1",
+      "description": "Maintain a unique catalog.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A unique ISBN is added.",
+        "Duplicate ISBNs are rejected."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "ISBN is a unique identifier for each book."
+      ]
+    },
+    {
+      "requirement_id": "REQ-2",
+      "description": "Borrow available books.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A borrow changes availability.",
+        "An unavailable book cannot be borrowed."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "A book can only be borrowed if it is available."
+      ]
+    },
+    {
+      "requirement_id": "REQ-3",
+      "description": "Return borrowed books.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "A return restores availability.",
+        "Returning an available book fails."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "A book can only be returned if it is currently borrowed."
+      ]
+    },
+    {
+      "requirement_id": "NFR-1",
+      "description": "Use explicit validation.",
+      "rationale": "",
+      "acceptance_criteria": [
+        "Empty ISBN or member IDs raise ValueError."
+      ],
+      "priority": "medium",
+      "risk_level": "medium",
+      "mandatory": true,
+      "assumptions": [
+        "Validation should be performed on input parameters."
+      ]
+    }
+  ],
+  "clarification_needed": false
+}

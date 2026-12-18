@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The Library Management System will be implemented as a microservice architecture with three main components: Catalog Service, Borrowing Service, and User Interface. Each component will have its own module and set of responsibilities. The entry-point file will directly expose every required public callable as a module-level function.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file for the Library Management System",
+      "content": "from catalog_service import add_book\nfrom borrowing_service import borrow, return_book, is_available\n\n__all__ = ['add_book', 'borrow', 'return_book', 'is_available']"
+    },
+    {
+      "path": "catalog_service.py",
+      "purpose": "Maintains the unique catalog of books",
+      "content": "class Catalog:\n    def __init__(self):\n        self.books = {}\n\n    def add_book(self, isbn: str, title: str) -> bool:\n        if isbn in self.books:\n            return False\n        self.books[isbn] = {'title': title, 'available': True}\n        return True\n\ncatalog = Catalog()\n\ndef add_book(isbn: str, title: str) -> bool:\n    return catalog.add_book(isbn, title)"
+    },
+    {
+      "path": "borrowing_service.py",
+      "purpose": "Handles borrowing and returning of books",
+      "content": "from catalog_service import catalog\n\nclass Borrowing:\n    def borrow(self, isbn: str, member_id: str) -> bool:\n        if not isbn or not member_id:\n            raise ValueError('ISBN and member ID are required')\n        if isbn not in catalog.books or not catalog.books[isbn]['available']:\n            return False\n        catalog.books[isbn]['available'] = False\n        return True\n\n    def return_book(self, isbn: str) -> bool:\n        if not isbn:\n            raise ValueError('ISBN is required')\n        if isbn not in catalog.books or catalog.books[isbn]['available']:\n            return False\n        catalog.books[isbn]['available'] = True\n        return True\n\n    def is_available(self, isbn: str) -> bool:\n        if not isbn:\n            raise ValueError('ISBN is required')\n        if isbn not in catalog.books:\n            raise LookupError('Unknown ISBN')\n        return catalog.books[isbn]['available']\n\nborrowing = Borrowing()\n\ndef borrow(isbn: str, member_id: str) -> bool:\n    return borrowing.borrow(isbn, member_id)\n\ndef return_book(isbn: str) -> bool:\n    return borrowing.return_book(isbn)\n\ndef is_available(isbn: str) -> bool:\n    return borrowing.is_available(isbn)"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

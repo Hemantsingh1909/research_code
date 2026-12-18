@@ -1,0 +1,50 @@
+{
+  "architecture_summary": "The Library Management System will be designed as a Python application with a clean separation of concerns. It will include modules for catalog management, borrowing, returning, and availability checks. The system will use a dictionary to store book and member information, and it will handle errors explicitly. The application will be entry-pointed through a single file named `application.py`.",
+  "modules": [
+    {
+      "module_name": "catalog",
+      "responsibility": "Manages the catalog of books and their availability.",
+      "interfaces": [
+        "add_book(isbn: str, title: str) -> bool",
+        "is_available(isbn: str) -> bool"
+      ],
+      "dependencies": []
+    },
+    {
+      "module_name": "borrowing",
+      "responsibility": "Handles the borrowing and returning of books.",
+      "interfaces": [
+        "borrow(isbn: str, member_id: str) -> bool",
+        "return_book(isbn: str) -> bool"
+      ],
+      "dependencies": [
+        "catalog"
+      ]
+    },
+    {
+      "module_name": "entry_point",
+      "responsibility": "Provides the entry point for the application.",
+      "interfaces": [],
+      "dependencies": [
+        "borrowing",
+        "catalog"
+      ]
+    }
+  ],
+  "data_models": [
+    "Book(isbn: str, title: str, available: bool)",
+    "Member(member_id: str)"
+  ],
+  "public_interfaces": [],
+  "design_decisions": [],
+  "requirement_to_module_mapping": {},
+  "error_handling": [
+    "LookupError for unknown ISBNs",
+    "ValueError for empty member IDs"
+  ],
+  "testing_strategy": [
+    "Unit tests for each module",
+    "Integration tests for the system",
+    "Edge case tests for borrowing and returning"
+  ]
+}

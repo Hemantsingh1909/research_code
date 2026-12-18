@@ -1,0 +1,253 @@
+{
+  "experiment_id": "P5_5_TASK-P5-003_B2_RUN_102",
+  "run_id": "RUN-102-ATTEMPT-1",
+  "task_id": "TASK-P5-003",
+  "baseline_id": "B2",
+  "generated_source_hashes": {
+    "application.py": "8929f05523996c373864ef8381518b54873817ac8d93c89cbd9ef5eba55ad9d4"
+  },
+  "oracle_version": "1.0",
+  "oracle_sha256": "e8c634299ff48283413d5e6868044f4322f395c8c816fab71d284c95562dcfe9",
+  "verification_timestamp": "2026-12-18T08:22:26.392325+00:00",
+  "verification_duration_seconds": 1.0177842090051854,
+  "python_version": "3.14.0",
+  "docker_image": "python:3.11-slim",
+  "docker_digest": null,
+  "total_tests": 4,
+  "passed_tests": 1,
+  "failed_tests": 3,
+  "skipped_tests": 0,
+  "unsupported_tests": 0,
+  "infrastructure_errors": 0,
+  "test_results": [
+    {
+      "test_id": "TEST-1",
+      "requirement_ids": [
+        "REQ-1"
+      ],
+      "status": "failed",
+      "expected": {
+        "added": true,
+        "available": true
+      },
+      "actual": null,
+      "error": "LookupError: Unknown ISBN",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.3248888749949401,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-2",
+      "requirement_ids": [
+        "REQ-2"
+      ],
+      "status": "failed",
+      "expected": {
+        "first": true,
+        "second": false
+      },
+      "actual": {
+        "first": false,
+        "second": false
+      },
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.195113499998115,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-3",
+      "requirement_ids": [
+        "REQ-3"
+      ],
+      "status": "failed",
+      "expected": {
+        "available_after_return": true
+      },
+      "actual": null,
+      "error": "LookupError: Unknown ISBN",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.22534245799761266,
+      "timeout": false
+    },
+    {
+      "test_id": "TEST-4",
+      "requirement_ids": [
+        "NFR-1"
+      ],
+      "status": "passed",
+      "expected": "ValueError",
+      "actual": null,
+      "error": "ValueError: ISBN and member ID cannot be empty",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": null,
+      "execution_time_seconds": 0.2684620000072755,
+      "timeout": false
+    }
+  ],
+  "requirement_to_test_mapping": {
+    "REQ-1": [
+      "TEST-1"
+    ],
+    "REQ-2": [
+      "TEST-2"
+    ],
+    "REQ-3": [
+      "TEST-3"
+    ],
+    "NFR-1": [
+      "TEST-4"
+    ]
+  },
+  "requirement_coverage": 1.0,
+  "requirement_satisfaction": 0.25,
+  "requirements_without_test_evidence": [],
+  "verification_status": "failed",
+  "interface_compliance": {
+    "status": "PASS",
+    "entry_point": "application.py",
+    "entry_point_exists": true,
+    "required_files_exist": true,
+    "required_callables": [
+      {
+        "name": "add_book",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "isbn",
+          "title"
+        ],
+        "actual_parameters": [
+          "isbn",
+          "title"
+        ],
+        "error": null
+      },
+      {
+        "name": "borrow",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "isbn",
+          "member_id"
+        ],
+        "actual_parameters": [
+          "isbn",
+          "member_id"
+        ],
+        "error": null
+      },
+      {
+        "name": "is_available",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "isbn"
+        ],
+        "actual_parameters": [
+          "isbn"
+        ],
+        "error": null
+      },
+      {
+        "name": "return_book",
+        "required_location": "application.py",
+        "exists": true,
+        "signature_matches": true,
+        "expected_parameters": [
+          "isbn"
+        ],
+        "actual_parameters": [
+          "isbn"
+        ],
+        "error": null
+      }
+    ],
+    "input_contract_status": "PASS",
+    "output_contract_status": "PASS",
+    "errors": []
+  },
+  "static_analysis": [
+    {
+      "tool": "ruff",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "experiments/diagnostics/phase5_5/TASK-P5-003/B2/run-102/TASK-P5-003/intermediate_sources/version-1/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "tool": "bandit",
+      "version": null,
+      "command": [
+        "/Users/hemantsingh/Desktop/RESEARCH/A Reliability-Aware Multi-Agent Framework for Autonomous Software Engineering with Evidence-Based Verification/Code/reliability_aware_research_complete/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-f",
+        "json",
+        "experiments/diagnostics/phase5_5/TASK-P5-003/B2/run-102/TASK-P5-003/intermediate_sources/version-1/generated"
+      ],
+      "returncode": 0,
+      "findings": [],
+      "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-18T08:22:26Z\",\n  \"metrics\": {\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "[manager]\tWARNING\tSkipping directory (experiments/diagnostics/phase5_5/TASK-P5-003/B2/run-102/TASK-P5-003/intermediate_sources/version-1/generated), use -r flag to scan contents\n"
+    }
+  ],
+  "mutation_testing": {
+    "status": "completed",
+    "mutants_total": 2,
+    "mutants_killed": 2,
+    "mutants_survived": 0,
+    "mutation_score": 1.0,
+    "reason": null
+  },
+  "raw_output": {
+    "TEST-1": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"LookupError: Unknown ISBN\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-2": {
+      "returncode": 0,
+      "stdout": "{\"actual\": {\"first\": false, \"second\": false}, \"error\": null}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-3": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"LookupError: Unknown ISBN\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    },
+    "TEST-4": {
+      "returncode": 0,
+      "stdout": "{\"actual\": null, \"error\": \"ValueError: ISBN and member ID cannot be empty\"}\n",
+      "stderr": "",
+      "timeout": false,
+      "infrastructure_error": null
+    }
+  }
+}

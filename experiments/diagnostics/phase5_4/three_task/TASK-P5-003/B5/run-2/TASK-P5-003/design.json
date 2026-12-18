@@ -1,0 +1,49 @@
+{
+  "architecture_summary": "The library management system will be designed as a set of modules, each responsible for a specific functionality. The system will include modules for catalog management, borrowing and returning books, and availability reporting. Error handling will be implemented to manage exceptions such as unknown ISBNs and empty member IDs. The system will be tested using a set of independent acceptance tests to ensure that all requirements are met.",
+  "modules": [
+    {
+      "module_name": "catalog",
+      "responsibility": "Maintain a unique catalog of books.",
+      "interfaces": [
+        "add_book(isbn: str, title: str) -> bool",
+        "is_available(isbn: str) -> bool"
+      ],
+      "dependencies": []
+    },
+    {
+      "module_name": "borrowing",
+      "responsibility": "Handle the borrowing and returning of books.",
+      "interfaces": [
+        "borrow(isbn: str, member_id: str) -> bool",
+        "return_book(isbn: str) -> bool"
+      ],
+      "dependencies": [
+        "catalog"
+      ]
+    },
+    {
+      "module_name": "availability",
+      "responsibility": "Report the availability of books.",
+      "interfaces": [
+        "is_available(isbn: str) -> bool"
+      ],
+      "dependencies": [
+        "catalog"
+      ]
+    }
+  ],
+  "data_models": [
+    "Book(isbn: str, title: str, available: bool)"
+  ],
+  "public_interfaces": [],
+  "design_decisions": [],
+  "requirement_to_module_mapping": {},
+  "error_handling": [
+    "LookupError: Raised when an unknown ISBN is encountered.",
+    "ValueError: Raised when an empty ISBN or member ID is provided."
+  ],
+  "testing_strategy": [
+    "Independent acceptance tests will be used to verify that all requirements are met.",
+    "The tests will cover the following scenarios: adding a unique book, borrowing a book, returning a book, and rejecting an empty member ID."
+  ]
+}

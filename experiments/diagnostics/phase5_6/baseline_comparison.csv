@@ -1,0 +1,6 @@
+baseline_id,original_runs,generation_successes,interface_compliant_generations,runs_eligible_for_functional_verification,final_functional_passes,final_functional_failures,infrastructure_failures,repair_attempts,repair_successes,mean_generation_latency,median_generation_latency,mean_total_execution_time,median_total_execution_time,baseline_functional_executed,audit_functional_executed
+B1,9,8,7,7,1,6,0,0,0,46.6655,42.5744,44.97591626399824,35.037890957988566,True,False
+B2,9,5,5,5,2,3,0,13,2,51.23248888888889,51.504450000000006,307.6996937824458,165.4348691250052,True,False
+B3,9,9,7,7,0,7,0,0,0,54.71128148148148,51.1635,165.71058033810954,169.8700942079886,False,True
+B4,9,9,6,6,1,5,0,0,0,53.27231111111111,51.3868,161.27856482855472,157.8278769999888,True,False
+B5,9,9,6,6,1,5,0,0,0,57.455162962962966,49.6569,174.02567899522384,162.7217521660059,True,False

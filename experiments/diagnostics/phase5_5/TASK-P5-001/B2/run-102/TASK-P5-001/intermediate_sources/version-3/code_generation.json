@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided specification outlines a basic CRUD application with specific requirements and tests. The implementation is structured in a single Python file named `application.py`. The file contains four module-level functions: `create`, `read`, `update`, and `delete`. Each function is designed to handle the respective CRUD operation, ensuring that the application meets the functional and non-functional requirements specified in the task. The implementation includes error handling for invalid input, specifically raising a `ValueError` when an empty item ID is provided. The tests provided in the specification are designed to validate the behavior of the application, and the implementation is structured to pass these tests without changing the canonical interface or acceptance outputs.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the CRUD application. Contains the implementation of the `create`, `read`, `update`, and `delete` functions.",
+      "content": "```python\nclass ItemStore:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Item ID and name must not be empty')\n        if item_id in self.items:\n            raise ValueError('Item ID already exists')\n        self.items[item_id] = {'id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if not item_id or not name:\n            raise ValueError('Item ID and name must not be empty')\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id not in self.items:\n            return False\n        del self.items[item_id]\n        return True\n\nitem_store = ItemStore()\n\n# Public interface functions\ndef create(item_id: str, name: str) -> dict:\n    return item_store.create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return item_store.read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return item_store.update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return item_store.delete(item_id)\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

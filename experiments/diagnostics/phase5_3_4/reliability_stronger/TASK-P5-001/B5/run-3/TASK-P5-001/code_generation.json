@@ -1,0 +1,17 @@
+{
+  "implementation_summary": "The application will be implemented as a Python application with a single module containing the CRUD operations. The application will use a dictionary to store items in memory. Error handling will be implemented using Python's built-in exceptions.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the application. Contains the required callable functions.",
+      "content": "from item_store import create, read, update, delete\n\n__all__ = ['create', 'read', 'update', 'delete']"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Contains the implementation of the CRUD operations.",
+      "content": "item_storage = {}\n\ndef create(item_id: str, name: str) -> dict:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id in item_storage:\n        raise ValueError('Duplicate ID')\n    item_storage[item_id] = {'item_id': item_id, 'name': name}\n    return item_storage[item_id]\n\ndef read(item_id: str) -> dict | None:\n    return item_storage.get(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id not in item_storage:\n        return False\n    item_storage[item_id]['name'] = name\n    return True\n\ndef delete(item_id: str) -> bool:\n    if item_id not in item_storage:\n        return False\n    del item_storage[item_id]\n    return True"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

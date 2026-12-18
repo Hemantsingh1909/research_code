@@ -1,0 +1,27 @@
+{
+  "task_id": "TASK-P5-003",
+  "baseline_id": "B5",
+  "run_number": 1,
+  "experiment_id": "P5_4_TASK-P5-003_B5_DIAGNOSTIC",
+  "common_generation_prompt": "",
+  "prompt_records": [],
+  "raw_ollama_responses": [],
+  "extracted_source_files": {},
+  "written_source_files": {},
+  "source_hashes": {},
+  "interface_compliance": {
+    "status": "INFRASTRUCTURE_ERROR",
+    "entry_point": "application.py",
+    "entry_point_exists": false,
+    "required_files_exist": false,
+    "required_callables": [],
+    "input_contract_status": "UNSUPPORTED",
+    "output_contract_status": "UNSUPPORTED",
+    "errors": [
+      "No generated source directory was written"
+    ]
+  },
+  "failure_explanation": "Generation infrastructure failure; no source was written",
+  "generation_status": "failed",
+  "generation_error": "Cannot reach Ollama at http://localhost:11434. Start Ollama and check the model. Details: HTTP Error 500: Internal Server Error"
+}

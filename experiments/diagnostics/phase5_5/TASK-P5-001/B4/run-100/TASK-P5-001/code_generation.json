@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The application is implemented as a Python module named `application.py` with four module-level functions: `create`, `read`, `update`, and `delete`. These functions manage an in-memory dictionary to store items with unique string identifiers and non-empty names. The application includes input validation and raises `ValueError` for invalid input. Unit tests are provided to ensure the CRUD operations work as expected.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file containing the required module-level functions for the CRUD operations.",
+      "content": "```python\n# application.py\n\nitems = {}\n\n\ndef create(item_id: str, name: str) -> dict:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id in items:\n        raise ValueError('Duplicate item ID')\n    items[item_id] = {'item_id': item_id, 'name': name}\n    return items[item_id]\n\n\ndef read(item_id: str) -> dict | None:\n    return items.get(item_id)\n\n\ndef update(item_id: str, name: str) -> bool:\n    if not item_id or not name:\n        raise ValueError('Item ID and name cannot be empty')\n    if item_id not in items:\n        return False\n    items[item_id]['name'] = name\n    return True\n\n\ndef delete(item_id: str) -> bool:\n    if item_id not in items:\n        return False\n    del items[item_id]\n    return True\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

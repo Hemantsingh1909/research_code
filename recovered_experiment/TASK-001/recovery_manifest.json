@@ -1,0 +1,14 @@
+{
+  "task_id": "TASK-001",
+  "recovery_status": "reconstructed_from_conversation_transcript",
+  "source_of_reconstruction": "User-provided terminal output and code_generation.json content shared in the conversation on 2026-12-16",
+  "original_filesystem_copy_available": false,
+  "original_experiment_jsonl_recovered": false,
+  "original_model_telemetry_available": false,
+  "notes": [
+    "requirements.json, design.json and code_generation.json are reconstructed from the transcript content.",
+    "student_record_manager.py is reconstructed from the source code embedded in the transcript's code_generation.json.",
+    "This recovery is intended to preserve the original generated behavior, not to claim byte-for-byte recovery of the deleted files.",
+    "Do not treat this recovery manifest as original experiment runtime telemetry."
+  ]
+}

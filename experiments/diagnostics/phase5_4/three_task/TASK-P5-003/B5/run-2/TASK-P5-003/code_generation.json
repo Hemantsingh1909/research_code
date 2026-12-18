@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The library management system is implemented as a set of modules, each responsible for a specific functionality. The system includes modules for catalog management, borrowing and returning books, and availability reporting. Error handling is implemented to manage exceptions such as unknown ISBNs and empty member IDs. The system is tested using a set of independent acceptance tests to ensure that all requirements are met.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Entry point for the library management system. Exposes all required public callable functions.",
+      "content": "from catalog import add_book, is_available\nfrom borrowing import borrow, return_book\n\n__all__ = ['add_book', 'borrow', 'return_book', 'is_available']"
+    },
+    {
+      "path": "catalog.py",
+      "purpose": "Manages the library catalog. Ensures uniqueness of ISBNs and tracks book availability.",
+      "content": "class Book:\n    def __init__(self, isbn: str, title: str, available: bool):\n        self.isbn = isbn\n        self.title = title\n        self.available = available\n\n    def borrow(self):\n        if self.available:\n            self.available = False\n            return True\n        return False\n\n    def return_book(self):\n        if not self.available:\n            self.available = True\n            return True\n        return False\n\n    def __eq__(self, other):\n        return self.isbn == other.isbn\n\n    def __hash__(self):\n        return hash(self.isbn)\n\n    def __repr__(self):\n        return f'Book(isbn={self.isbn}, title={self.title}, available={self.available})'\n\n_catalog = {}\n\ndef add_book(isbn: str, title: str) -> bool:\n    if isbn in _catalog:\n        return False\n    _catalog[isbn] = Book(isbn, title, True)\n    return True\n\ndef is_available(isbn: str) -> bool:\n    return _catalog.get(isbn, Book(isbn, '', False)).available"
+    },
+    {
+      "path": "borrowing.py",
+      "purpose": "Handles the borrowing and returning of books. Uses the catalog to manage book availability.",
+      "content": "from catalog import is_available\n\ndef borrow(isbn: str, member_id: str) -> bool:\n    if not isbn or not member_id:\n        raise ValueError('ISBN and member ID are required')\n    if not is_available(isbn):\n        return False\n    return True\n\ndef return_book(isbn: str) -> bool:\n    if not isbn:\n        raise ValueError('ISBN is required')\n    if is_available(isbn):\n        return False\n    return True"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

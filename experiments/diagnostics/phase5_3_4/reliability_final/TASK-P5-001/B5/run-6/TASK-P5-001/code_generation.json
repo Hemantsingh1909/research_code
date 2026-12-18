@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The solution will be implemented as a Python module with a public interface for CRUD operations. The core functionality will be encapsulated in a class, and the public interface will be provided by a separate module that instantiates this class and exposes the necessary functions.",
+  "files": [
+    {
+      "path": "item.py",
+      "purpose": "Represents an item with a unique ID and a non-empty name.",
+      "content": "class Item:\n    def __init__(self, item_id: str, name: str):\n        self.item_id = item_id\n        self.name = name\n\n    def to_dict(self) -> dict:\n        return {'item_id': self.item_id, 'name': self.name}"
+    },
+    {
+      "path": "item_store.py",
+      "purpose": "Encapsulates the in-memory storage of items.",
+      "content": "class ItemStore:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if item_id in self.items:\n            raise ValueError('Duplicate ID')\n        item = Item(item_id, name)\n        self.items[item_id] = item\n        return item.to_dict()\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id, None).to_dict() if item_id in self.items else None\n\n    def update(self, item_id: str, name: str) -> bool:\n        if item_id not in self.items:\n            return False\n        self.items[item_id].name = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id not in self.items:\n            return False\n        del self.items[item_id]\n        return True"
+    },
+    {
+      "path": "crud_interface.py",
+      "purpose": "Provides a public interface for CRUD operations.",
+      "content": "from item_store import ItemStore\n\nitem_store = ItemStore()\n\ndef create(item_id: str, name: str) -> dict:\n    return item_store.create(item_id, name)\n\ndef read(item_id: str) -> dict | None:\n    return item_store.read(item_id)\n\ndef update(item_id: str, name: str) -> bool:\n    return item_store.update(item_id, name)\n\ndef delete(item_id: str) -> bool:\n    return item_store.delete(item_id)"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

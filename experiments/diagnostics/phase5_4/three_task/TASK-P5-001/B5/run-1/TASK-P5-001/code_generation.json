@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The application is implemented as a Python application with two modules: `item_store` and `item_validator`. The `item_store` module manages the in-memory storage of items and provides CRUD operations, while the `item_validator` module validates input data for items. The entry-point file is `application.py`, which exposes the required public callable functions.",
+  "files": [
+    {
+      "path": "item_store.py",
+      "purpose": "Manages the in-memory storage of items and provides CRUD operations.",
+      "content": "from threading import Lock\n\nItem = dict[str, str]\n\nclass ItemStore:\n    def __init__(self):\n        self.items = {}\n        self.lock = Lock()\n\n    def create(self, item_id: str, name: str) -> dict:\n        with self.lock:\n            if item_id in self.items:\n                raise ValueError('Duplicate ID')\n            self.items[item_id] = {'id': item_id, 'name': name}\n            return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        with self.lock:\n            return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        with self.lock:\n            if item_id not in self.items:\n                return False\n            self.items[item_id]['name'] = name\n            return True\n\n    def delete(self, item_id: str) -> bool:\n        with self.lock:\n            if item_id in self.items:\n                del self.items[item_id]\n                return True\n            return False\n\nitem_store = ItemStore()"
+    },
+    {
+      "path": "item_validator.py",
+      "purpose": "Validates input data for items.",
+      "content": "def validate_id(item_id: str) -> None:\n    if not item_id:\n        raise ValueError('Empty ID')\n\ndef validate_name(name: str) -> None:\n    if not name:\n        raise ValueError('Empty name')"
+    },
+    {
+      "path": "application.py",
+      "purpose": "Entry-point file exposing the required public callable functions.",
+      "content": "from item_store import item_store\nfrom item_validator import validate_id, validate_name\n\n\ndef create(item_id: str, name: str) -> dict:\n    validate_id(item_id)\n    validate_name(name)\n    return item_store.create(item_id, name)\n\n\ndef read(item_id: str) -> dict | None:\n    validate_id(item_id)\n    return item_store.read(item_id)\n\n\ndef update(item_id: str, name: str) -> bool:\n    validate_id(item_id)\n    validate_name(name)\n    return item_store.update(item_id, name)\n\n\ndef delete(item_id: str) -> bool:\n    validate_id(item_id)\n    return item_store.delete(item_id)"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

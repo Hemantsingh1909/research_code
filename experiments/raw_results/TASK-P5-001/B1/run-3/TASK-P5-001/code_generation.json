@@ -1,0 +1,12 @@
+{
+  "implementation_summary": "The provided benchmark task requires the implementation of a basic CRUD (Create, Read, Update, Delete) application in Python. The application should handle named items with unique string identifiers and non-empty names. The implementation must adhere to the functional and non-functional requirements, including handling edge cases and ensuring deterministic behavior in an in-memory environment.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Contains the implementation of the CRUD application.",
+      "content": "```python\nclass CRUDApplication:\n    def __init__(self):\n        self.items = {}\n\n    def create(self, item_id: str, name: str) -> dict:\n        if not item_id or not name:\n            raise ValueError('Empty IDs and names are not allowed.')\n        if item_id in self.items:\n            raise ValueError('Duplicate ID is not allowed.')\n        self.items[item_id] = {'item_id': item_id, 'name': name}\n        return self.items[item_id]\n\n    def read(self, item_id: str) -> dict | None:\n        return self.items.get(item_id)\n\n    def update(self, item_id: str, name: str) -> bool:\n        if item_id not in self.items:\n            return False\n        self.items[item_id]['name'] = name\n        return True\n\n    def delete(self, item_id: str) -> bool:\n        if item_id in self.items:\n            del self.items[item_id]\n            return True\n        return False\n\n# Entry point for the application\ndef create_then_read(item_id: str, name: str) -> dict:\n    app = CRUDApplication()\n    return app.create(item_id, name)\n\ndef create_update_read(item_id: str, old_name: str, new_name: str) -> dict:\n    app = CRUDApplication()\n    app.create(item_id, old_name)\n    app.update(item_id, new_name)\n    return app.read(item_id)\n\ndef create_delete_read(item_id: str, name: str) -> dict:\n    app = CRUDApplication()\n    app.create(item_id, name)\n    app.delete(item_id)\n    return {'delete': True, 'read': app.read(item_id)}\n\ndef create_invalid(item_id: str, name: str) -> None:\n    app = CRUDApplication()\n    try:\n        app.create(item_id, name)\n    except ValueError as e:\n        return str(e)\n```"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}

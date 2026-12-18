@@ -1,0 +1,22 @@
+{
+  "implementation_summary": "The Library Management System is implemented as a Python application with a clean separation of concerns. It includes modules for catalog management, borrowing, returning, and availability checks. The system uses a dictionary to store book and member information, and it handles errors explicitly. The application is entry-pointed through a single file named `application.py`.",
+  "files": [
+    {
+      "path": "application.py",
+      "purpose": "Provides the entry point for the application.",
+      "content": "from catalog import add_book, is_available\nfrom borrowing import borrow, return_book\n\n__all__ = ['add_book', 'borrow', 'return_book', 'is_available']"
+    },
+    {
+      "path": "catalog.py",
+      "purpose": "Manages the catalog of books and their availability.",
+      "content": "catalog = {}\n\ndef add_book(isbn: str, title: str) -> bool:\n    if isbn in catalog:\n        return False\n    catalog[isbn] = {'title': title, 'available': True}\n    return True\n\ndef is_available(isbn: str) -> bool:\n    return catalog.get(isbn, {'available': False})['available']"
+    },
+    {
+      "path": "borrowing.py",
+      "purpose": "Handles the borrowing and returning of books.",
+      "content": "from catalog import catalog\n\nborrowed_books = {}\n\ndef borrow(isbn: str, member_id: str) -> bool:\n    if not isbn or not member_id:\n        raise ValueError('ISBN and member ID are required')\n    if isbn not in catalog or not catalog[isbn]['available']:\n        return False\n    catalog[isbn]['available'] = False\n    if member_id not in borrowed_books:\n        borrowed_books[member_id] = []\n    borrowed_books[member_id].append(isbn)\n    return True\n\ndef return_book(isbn: str) -> bool:\n    if not isbn:\n        raise ValueError('ISBN is required')\n    if isbn not in borrowed_books:\n        return False\n    catalog[isbn]['available'] = True\n    return True"
+    }
+  ],
+  "implementation_notes": [],
+  "known_limitations": []
+}
